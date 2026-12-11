@@ -148,7 +148,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle fontWeight={700}>Assign Delivery</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Assign Delivery</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {serverError && <Alert severity="error">{serverError}</Alert>}
 
@@ -169,7 +169,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
               <Box component="li" {...props} key={o.id}>
                 <Box>
                   <Typography variant="body2">{o.orderNumber}</Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {ORDER_TYPE_LABELS[o.orderType]} • {o.status} • {o.orderDate}
                   </Typography>
                 </Box>
@@ -179,9 +179,12 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
               <TextField
                 {...params} label="Order" required size="small"
                 error={!!orderError} helperText={orderError}
-                InputProps={{
-                  ...params.InputProps,
-                  endAdornment: <>{ordersLoading && <CircularProgress size={16} />}{params.InputProps.endAdornment}</>,
+                slotProps={{
+                  ...params.slotProps,
+                  input: {
+                    ...params.slotProps.input,
+                    endAdornment: <>{ordersLoading && <CircularProgress size={16} />}{params.slotProps.input.endAdornment}</>,
+                  },
                 }}
               />
             )}
@@ -190,7 +193,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
 
         {order && existingAssignmentLoading ? (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <CircularProgress size={16} /><Typography variant="body2" color="text.secondary">Checking for an existing assignment…</Typography>
+            <CircularProgress size={16} /><Typography variant="body2" sx={{ color: 'text.secondary' }}>Checking for an existing assignment…</Typography>
           </Box>
         ) : existingAssignment ? (
           // Never let an admin build a second assignment for an order that already has one -
@@ -199,7 +202,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
           <Box sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 1.5, p: 2 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
               <CheckCircle fontSize="small" color="success" />
-              <Typography variant="subtitle2" fontWeight={700}>This order is already assigned</Typography>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>This order is already assigned</Typography>
               <Chip
                 size="small"
                 icon={existingAssignment.autoAssigned ? <SmartToy sx={{ fontSize: 14 }} /> : <Person sx={{ fontSize: 14 }} />}
@@ -210,20 +213,20 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
             <Divider sx={{ mb: 1.5 }} />
             <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
               <Box>
-                <Typography variant="caption" color="text.secondary" display="block">Delivery Partner</Typography>
-                <Typography variant="body2" fontWeight={600}>{existingAssignment.deliveryPartnerName}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Delivery Partner</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>{existingAssignment.deliveryPartnerName}</Typography>
               </Box>
               <Box>
-                <Typography variant="caption" color="text.secondary" display="block">Route</Typography>
-                <Typography variant="body2" fontWeight={600}>{existingAssignment.routeName} ({existingAssignment.routeCode})</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Route</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>{existingAssignment.routeName} ({existingAssignment.routeCode})</Typography>
               </Box>
               <Box>
-                <Typography variant="caption" color="text.secondary" display="block">Status</Typography>
-                <Typography variant="body2" fontWeight={600}>{existingAssignment.status}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Status</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>{existingAssignment.status}</Typography>
               </Box>
               <Box>
-                <Typography variant="caption" color="text.secondary" display="block">Partner's Active Deliveries</Typography>
-                <Typography variant="body2" fontWeight={600}>{existingAssignment.partnerActiveDeliveries}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Partner's Active Deliveries</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>{existingAssignment.partnerActiveDeliveries}</Typography>
               </Box>
             </Box>
           </Box>
@@ -241,7 +244,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, width: '100%' }}>
                     <Box sx={{ flex: 1 }}>
                       <Typography variant="body2">{p.name}</Typography>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         {p.mobile}{p.vehicleType ? ` • ${p.vehicleType}` : ''}
                         {p.activeDeliveries != null ? ` • ${p.activeDeliveries} active` : ''}
                       </Typography>
@@ -254,9 +257,12 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
                 <TextField
                   {...params} label="Delivery Partner" required size="small"
                   error={!!partnerError} helperText={partnerError}
-                  InputProps={{
-                    ...params.InputProps,
-                    endAdornment: <>{partnersLoading && <CircularProgress size={16} />}{params.InputProps.endAdornment}</>,
+                  slotProps={{
+                    ...params.slotProps,
+                    input: {
+                      ...params.slotProps.input,
+                      endAdornment: <>{partnersLoading && <CircularProgress size={16} />}{params.slotProps.input.endAdornment}</>,
+                    },
                   }}
                 />
               )}
@@ -268,7 +274,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
                 chooses to override it below. */}
             {!order ? null : autoRouteLoading ? (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <CircularProgress size={16} /><Typography variant="body2" color="text.secondary">Resolving route…</Typography>
+                <CircularProgress size={16} /><Typography variant="body2" sx={{ color: 'text.secondary' }}>Resolving route…</Typography>
               </Box>
             ) : showManualRoutePicker ? (
               noActiveRoutes ? (
@@ -303,7 +309,7 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
                       <Box component="li" {...props} key={r.id}>
                         <Box>
                           <Typography variant="body2">{r.routeName}</Typography>
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                             {r.routeCode} • {r.area}, {r.city}
                           </Typography>
                         </Box>
@@ -313,9 +319,12 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
                       <TextField
                         {...params} label="Route" required size="small"
                         error={!!routeError} helperText={routeError}
-                        InputProps={{
-                          ...params.InputProps,
-                          endAdornment: <>{routesLoading && <CircularProgress size={16} />}{params.InputProps.endAdornment}</>,
+                        slotProps={{
+                          ...params.slotProps,
+                          input: {
+                            ...params.slotProps.input,
+                            endAdornment: <>{routesLoading && <CircularProgress size={16} />}{params.slotProps.input.endAdornment}</>,
+                          },
                         }}
                       />
                     )}
@@ -329,10 +338,10 @@ export function AssignDeliveryDialog({ open, presetOrder, onClose, onAssigned }:
               )
             ) : (
               <Box sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 1.5, p: 1.5 }}>
-                <Typography variant="caption" color="text.secondary" display="block">Automatically Selected Route</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Automatically Selected Route</Typography>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.5 }}>
                   <AltRoute fontSize="small" color="action" />
-                  <Typography variant="body2" fontWeight={600}>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {autoRoute ? `${autoRoute.routeName} (${autoRoute.routeCode})` : 'Route not assigned'}
                   </Typography>
                 </Box>

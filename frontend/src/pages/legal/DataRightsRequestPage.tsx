@@ -49,7 +49,7 @@ export function DataRightsRequestPage() {
 
   return (
     <LegalPageLayout title="Data Rights Request">
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         Use this form to request access to, correction of, or erasure of your personal data, to
         withdraw consent you previously gave, or to raise a general privacy grievance. You do not
         need a Farm2Home account to submit this - if you'd rather email us directly, you can reach

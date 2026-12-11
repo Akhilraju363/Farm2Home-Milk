@@ -96,14 +96,14 @@ export function GlobalSearch() {
                 <CircularProgress size={22} />
               </Box>
             ) : !hasResults ? (
-              <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 3, textAlign: 'center' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', px: 2, py: 3, textAlign: 'center' }}>
                 No matches for &quot;{debouncedQuery}&quot;
               </Typography>
             ) : (
               <>
                 {customers.length > 0 && (
                   <>
-                    <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ px: 2, pt: 1.5, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', px: 2, pt: 1.5, display: 'block' }}>
                       CUSTOMERS
                     </Typography>
                     <List disablePadding dense>
@@ -121,7 +121,7 @@ export function GlobalSearch() {
                 )}
                 {orders.length > 0 && (
                   <>
-                    <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ px: 2, pt: 1.5, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', px: 2, pt: 1.5, display: 'block' }}>
                       ORDERS
                     </Typography>
                     <List disablePadding dense>

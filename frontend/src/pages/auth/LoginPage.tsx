@@ -178,11 +178,11 @@ export function LoginPage() {
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Agriculture />
-          <Typography variant="h6" fontWeight={700}>Farm2Home</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>Farm2Home</Typography>
         </Box>
 
         <Box>
-          <Typography variant="h4" fontWeight={700} lineHeight={1.25}>
+          <Typography variant="h4" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
             Farm Freshness,<br />Delivered to Your Doorstep.
           </Typography>
           <Typography variant="body2" sx={{ mt: 1.5, opacity: 0.9, maxWidth: 380 }}>
@@ -193,8 +193,8 @@ export function LoginPage() {
 
       <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#f7faf8', p: 3 }}>
         <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate sx={{ width: '100%', maxWidth: 400 }}>
-          <Typography variant="h5" fontWeight={700} mb={0.5}>Welcome Back</Typography>
-          <Typography variant="body2" color="text.secondary" mb={3}>
+          <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>Welcome Back</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
             Please enter your details to sign in.
           </Typography>
 
@@ -210,12 +210,14 @@ export function LoginPage() {
             fullWidth
             margin="normal"
             sx={fieldSx}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Person fontSize="small" color="action" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Person fontSize="small" color="action" />
+                  </InputAdornment>
+                ),
+              },
             }}
             error={!!errors.identifier}
             helperText={errors.identifier?.message}
@@ -228,19 +230,21 @@ export function LoginPage() {
             fullWidth
             margin="normal"
             sx={fieldSx}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Lock fontSize="small" color="action" />
-                </InputAdornment>
-              ),
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={() => setShowPassword(!showPassword)} edge="end" size="small">
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Lock fontSize="small" color="action" />
+                  </InputAdornment>
+                ),
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setShowPassword(!showPassword)} edge="end" size="small">
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
             }}
             error={!!errors.password}
             helperText={errors.password?.message}
@@ -258,7 +262,7 @@ export function LoginPage() {
               }
               label={<Typography variant="body2">Remember Me</Typography>}
             />
-            <Typography component={RouterLink} to="/forgot-password" variant="body2" color="primary.main" fontWeight={700} sx={{ textDecoration: 'none' }}>
+            <Typography component={RouterLink} to="/forgot-password" variant="body2" sx={{ color: 'primary.main', fontWeight: 700, textDecoration: 'none' }}>
               Forgot Password?
             </Typography>
           </Box>
@@ -275,7 +279,7 @@ export function LoginPage() {
           </Button>
 
           <Divider sx={{ my: 2 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: 0.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', letterSpacing: 0.5 }}>
               OR CONTINUE WITH
             </Typography>
           </Divider>
@@ -305,9 +309,9 @@ export function LoginPage() {
             </Button>
           </Box>
 
-          <Typography variant="body2" sx={{ textAlign: 'center' }} color="text.secondary">
+          <Typography variant="body2" sx={{ textAlign: 'center', color: 'text.secondary' }}>
             Don't have an account?{' '}
-            <Typography component={RouterLink} to="/register" variant="body2" color="primary.main" fontWeight={700} sx={{ textDecoration: 'none' }}>
+            <Typography component={RouterLink} to="/register" variant="body2" sx={{ color: 'primary.main', fontWeight: 700, textDecoration: 'none' }}>
               Create Account
             </Typography>
           </Typography>

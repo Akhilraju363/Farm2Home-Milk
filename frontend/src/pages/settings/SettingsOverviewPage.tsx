@@ -17,9 +17,9 @@ export function SettingsOverviewPage() {
   const { user } = useAuth()
   const visibleCards = cards.filter((card) => user?.roles.some((r) => card.roles.includes(r)) ?? false)
   return <Box><PageHeader title="Settings" subtitle="Manage your Farm2Home business configuration." />
-    <Grid container spacing={2.5}>{visibleCards.map((card) => <Grid item xs={12} md={6} key={card.path}>
+    <Grid container spacing={2.5}>{visibleCards.map((card) => <Grid size={{ xs: 12, md: 6 }} key={card.path}>
       <Card variant="outlined" sx={{ height: '100%', borderRadius: 2 }}><CardActionArea onClick={() => navigate(card.path)} sx={{ height: '100%' }}>
-        <CardContent sx={{ minHeight: 170, display: 'flex', flexDirection: 'column', gap: 1.5 }}>{card.icon}<Typography variant="h6" fontWeight={700}>{card.title}</Typography><Typography color="text.secondary" variant="body2">{card.description}</Typography><Typography color="primary.main" fontWeight={700} variant="body2" sx={{ mt: 'auto' }}>Open {card.title} <ArrowForward sx={{ fontSize: 16, verticalAlign: 'text-bottom' }} /></Typography></CardContent>
+        <CardContent sx={{ minHeight: 170, display: 'flex', flexDirection: 'column', gap: 1.5 }}>{card.icon}<Typography variant="h6" sx={{ fontWeight: 700 }}>{card.title}</Typography><Typography sx={{ color: 'text.secondary' }} variant="body2">{card.description}</Typography><Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 700, mt: 'auto' }}>Open {card.title} <ArrowForward sx={{ fontSize: 16, verticalAlign: 'text-bottom' }} /></Typography></CardContent>
       </CardActionArea></Card>
     </Grid>)}</Grid>
   </Box>

@@ -242,10 +242,12 @@ function PersonalDetailsStep({
           label="Mobile Number"
           fullWidth
           margin="normal"
-          InputProps={{
-            startAdornment: <InputAdornment position="start">+91</InputAdornment>,
+          slotProps={{
+            input: {
+              startAdornment: <InputAdornment position="start">+91</InputAdornment>,
+            },
+            htmlInput: { inputMode: 'numeric', maxLength: 10 },
           }}
-          inputProps={{ inputMode: 'numeric', maxLength: 10 }}
           error={!!errors.mobile}
           helperText={errors.mobile?.message}
           {...mobileField}
@@ -269,7 +271,7 @@ function PersonalDetailsStep({
         type={showPassword ? 'text' : 'password'}
         fullWidth
         margin="normal"
-        InputProps={{
+        slotProps={{ input: {
           endAdornment: (
             <InputAdornment position="end">
               <IconButton onClick={() => setShowPassword((s) => !s)} edge="end" size="small">
@@ -277,7 +279,7 @@ function PersonalDetailsStep({
               </IconButton>
             </InputAdornment>
           ),
-        }}
+        } }}
         error={!!errors.password}
         helperText={errors.password?.message}
         {...register('password')}
@@ -291,16 +293,16 @@ function PersonalDetailsStep({
             color={strength.color}
             sx={{ height: 6, borderRadius: 3 }}
           />
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             Security Level: {strength.label}
           </Typography>
         </Box>
       )}
 
       <Box sx={{ mt: 2 }}>
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 0.5 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
           How we use your data (see our{' '}
-          <Typography component={RouterLink} to="/privacy" variant="caption" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/privacy" variant="caption" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Privacy Notice
           </Typography>{' '}
           for full details):
@@ -318,13 +320,13 @@ function PersonalDetailsStep({
               />
             }
             label={
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {CONSENT_PURPOSE_LABELS[purpose]}
               </Typography>
             }
           />
         ))}
-        {consentError && <Typography variant="caption" color="error" display="block">{consentError}</Typography>}
+        {consentError && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{consentError}</Typography>}
       </Box>
 
       {error && <Alert severity="error" sx={{ mt: 1 }}>{error}</Alert>}
@@ -342,9 +344,9 @@ function PersonalDetailsStep({
         </Button>
       </Box>
 
-      <Typography variant="body2" sx={{ mt: 2, textAlign: 'center' }} color="text.secondary">
+      <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2, textAlign: 'center' }}>
         Already have an account?{' '}
-        <Typography component={RouterLink} to="/login" variant="body2" color="primary.main" fontWeight={700} sx={{ textDecoration: 'none' }}>
+        <Typography component={RouterLink} to="/login" variant="body2" sx={{ color: 'primary.main', fontWeight: 700, textDecoration: 'none' }}>
           Log in
         </Typography>
       </Typography>
@@ -418,10 +420,10 @@ function AddressDetailsStep({
 
   return (
     <Box component="form" onSubmit={handleSubmit(submit)} noValidate>
-      <Typography variant="h6" fontWeight={700} mb={0.5}>
+      <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
         Where should we deliver?
       </Typography>
-      <Typography variant="body2" color="text.secondary" mb={2}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
         Provide your address details to check delivery availability in your area.
       </Typography>
 
@@ -498,7 +500,7 @@ function AddressDetailsStep({
           label="Pincode"
           fullWidth
           margin="normal"
-          inputProps={{ inputMode: 'numeric', maxLength: 6 }}
+          slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 6 } }}
           error={!!errors.pincode}
           helperText={errors.pincode?.message}
           {...register('pincode')}
@@ -523,7 +525,7 @@ function AddressDetailsStep({
         )}
         {locationError && <Alert severity="warning" sx={{ mt: 1 }}>{locationError}</Alert>}
         {!coords && !locationError && (
-          <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
             Optional, but needed to check if we currently deliver to your address.
           </Typography>
         )}
@@ -538,8 +540,8 @@ function AddressDetailsStep({
         </Button>
       </Box>
 
-      <Typography variant="body2" sx={{ mt: 2, textAlign: 'center' }} color="text.secondary">
-        Need help with your address? <Typography component="span" variant="body2" color="primary.main" fontWeight={700}>Contact Support</Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2, textAlign: 'center' }}>
+        Need help with your address? <Typography component="span" variant="body2" sx={{ color: 'primary.main', fontWeight: 700 }}>Contact Support</Typography>
       </Typography>
     </Box>
   )
@@ -552,14 +554,14 @@ function MilkPreferencesStep({ onBack, onNext }: { onBack: () => void; onNext: (
 
   return (
     <Box>
-      <Typography variant="h6" fontWeight={700} mb={0.5}>
+      <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
         Milk Preferences
       </Typography>
-      <Typography variant="body2" color="text.secondary" mb={2}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
         Tell us how you like your morning delivery.
       </Typography>
 
-      <Typography variant="subtitle2" fontWeight={700} color="primary.main" mb={1}>
+      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 1 }}>
         Choose Milk Type
       </Typography>
       <Box sx={{ display: 'flex', gap: 1.5, mb: 3 }}>
@@ -576,12 +578,12 @@ function MilkPreferencesStep({ onBack, onNext }: { onBack: () => void; onNext: (
             }}
           >
             {type.icon}
-            <Typography variant="body2" fontWeight={700}>{type.label}</Typography>
+            <Typography variant="body2" sx={{ fontWeight: 700 }}>{type.label}</Typography>
           </Paper>
         ))}
       </Box>
 
-      <Typography variant="subtitle2" fontWeight={700} color="primary.main" mb={1}>
+      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 1 }}>
         Daily Quantity
       </Typography>
       <ToggleButtonGroup
@@ -596,7 +598,7 @@ function MilkPreferencesStep({ onBack, onNext }: { onBack: () => void; onNext: (
         ))}
       </ToggleButtonGroup>
 
-      <Typography variant="subtitle2" fontWeight={700} color="primary.main" mb={1}>
+      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 1 }}>
         Preferred Delivery Slot
       </Typography>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 3 }}>
@@ -613,8 +615,8 @@ function MilkPreferencesStep({ onBack, onNext }: { onBack: () => void; onNext: (
           >
             {slot.icon}
             <Box>
-              <Typography variant="body2" fontWeight={700}>{slot.label}</Typography>
-              <Typography variant="caption" color="text.secondary">{slot.range}</Typography>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>{slot.label}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>{slot.range}</Typography>
             </Box>
           </Paper>
         ))}
@@ -688,13 +690,13 @@ function VerificationStep({
 
   return (
     <Box>
-      <Typography variant="overline" color="primary.main" fontWeight={700}>
+      <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 700 }}>
         Step 4 of {TOTAL_STEPS}
       </Typography>
-      <Typography variant="h6" fontWeight={700} mb={0.5}>
+      <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
         Security Verification
       </Typography>
-      <Typography variant="body2" color="text.secondary" mb={3}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         We've sent a 6-digit verification code to <b>{maskMobile(mobile)}</b>. Please enter it below to complete your profile.
       </Typography>
 
@@ -706,7 +708,7 @@ function VerificationStep({
             value={digit}
             onChange={(e) => handleDigitChange(i, e.target.value)}
             onKeyDown={(e) => handleKeyDown(i, e)}
-            inputProps={{ maxLength: 1, style: { textAlign: 'center', fontSize: '1.25rem' } }}
+            slotProps={{ htmlInput: { maxLength: 1, style: { textAlign: 'center', fontSize: '1.25rem' } } }}
             sx={{ width: 48 }}
           />
         ))}
@@ -735,12 +737,12 @@ function VerificationStep({
           Resend Code
         </Button>
         {cooldown > 0 && (
-          <Typography variant="caption" color="text.secondary">{minutes}:{seconds}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>{minutes}:{seconds}</Typography>
         )}
       </Box>
 
-      <Typography variant="body2" sx={{ mt: 3, textAlign: 'center' }} color="text.secondary">
-        Having trouble? <Typography component="span" variant="body2" color="primary.main" fontWeight={700}>Contact Farm2Home Support</Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mt: 3, textAlign: 'center' }}>
+        Having trouble? <Typography component="span" variant="body2" sx={{ color: 'primary.main', fontWeight: 700 }}>Contact Farm2Home Support</Typography>
       </Typography>
     </Box>
   )
@@ -855,10 +857,10 @@ export function RegisterPage() {
   const stepHeader = step !== 4 && (
     <>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mb: 0.5 }}>
-        <Typography variant="subtitle2" fontWeight={700} color="primary.main">
+        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
           Step {step} of {TOTAL_STEPS}
         </Typography>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {stepLabel}
         </Typography>
       </Box>
@@ -875,7 +877,7 @@ export function RegisterPage() {
       <Box sx={{ display: 'flex', alignItems: 'center', px: 4, py: 2, width: '100%' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Agriculture sx={{ color: 'primary.main' }} />
-          <Typography variant="h6" fontWeight={700} color="primary.main">
+          <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main' }}>
             Farm2Home
           </Typography>
         </Box>
@@ -906,7 +908,7 @@ export function RegisterPage() {
               }}
             >
               <Box sx={{ width: '100%' }}>
-                <Typography variant="h5" fontWeight={700} lineHeight={1.25}>
+                <Typography variant="h5" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
                   {panel.heading}
                 </Typography>
                 <Typography variant="body2" sx={{ mt: 1, opacity: 0.9 }}>
@@ -919,7 +921,7 @@ export function RegisterPage() {
                       <Box key={badge.title} sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         {badge.icon}
                         <Box>
-                          <Typography variant="subtitle1" fontWeight={700} lineHeight={1}>{badge.title}</Typography>
+                          <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1 }}>{badge.title}</Typography>
                           <Typography variant="caption" sx={{ opacity: 0.85, letterSpacing: 0.5 }}>{badge.caption}</Typography>
                         </Box>
                       </Box>
@@ -935,11 +937,11 @@ export function RegisterPage() {
                   <Paper key={badge.title} variant="outlined" sx={{ flex: 1, p: 1.5, bgcolor: '#ffffff' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                       {badge.icon}
-                      <Typography variant="subtitle2" fontWeight={700}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                         {badge.title}
                       </Typography>
                     </Box>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       {badge.caption}
                     </Typography>
                   </Paper>
@@ -982,7 +984,7 @@ export function RegisterPage() {
         </Box>
 
       <Box sx={{ textAlign: 'center', py: 2 }}>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           <Lock sx={{ fontSize: 12, verticalAlign: 'middle', mr: 0.5 }} />
           &copy; {new Date().getFullYear()} Farm2Home Premium. All rights reserved. Secure Registration Portal.
         </Typography>

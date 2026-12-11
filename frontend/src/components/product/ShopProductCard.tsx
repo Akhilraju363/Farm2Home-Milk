@@ -62,24 +62,24 @@ export function ShopProductCard({ product }: Props) {
 
       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
         <Typography
-          variant="subtitle1" fontWeight={700} sx={{ cursor: 'pointer' }}
+          variant="subtitle1" sx={{ fontWeight: 700, cursor: 'pointer' }}
           onClick={goToDetails}
         >
           {product.name}
         </Typography>
         {product.description && (
           <Typography
-            variant="body2" color="text.secondary"
-            sx={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
+            variant="body2"
+            sx={{ color: 'text.secondary', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
           >
             {product.description}
           </Typography>
         )}
 
         <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', mt: 'auto', pt: 1 }}>
-          <Typography variant="h6" fontWeight={700}>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>
             {formatCurrency(product.price)}
-            <Typography component="span" variant="caption" color="text.secondary"> / {PRODUCT_UNIT_LABELS[product.unit]}</Typography>
+            <Typography component="span" variant="caption" sx={{ color: 'text.secondary' }}> / {PRODUCT_UNIT_LABELS[product.unit]}</Typography>
           </Typography>
           <Box sx={{ display: 'flex', gap: 0.75 }}>
             <Tooltip title="Add to cart">

@@ -61,7 +61,7 @@ export function CategoryFormDialog({ open, category, onClose, onSaved }: Props) 
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Category' : 'Add Category'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Category' : 'Add Category'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}

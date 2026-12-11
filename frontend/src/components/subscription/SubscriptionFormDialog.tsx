@@ -116,7 +116,7 @@ export function SubscriptionFormDialog({ open, subscription, canSelectCustomer, 
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Subscription' : 'New Subscription'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Subscription' : 'New Subscription'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
@@ -141,7 +141,7 @@ export function SubscriptionFormDialog({ open, subscription, canSelectCustomer, 
             />
             <TextField
               label="Quantity (L)" type="number" required fullWidth size="small"
-              inputProps={{ step: '0.5', min: 0.5, max: 10 }}
+              slotProps={{ htmlInput: { step: '0.5', min: 0.5, max: 10 } }}
               error={!!errors.quantity} helperText={errors.quantity?.message ?? '0.5 - 10 litres'}
               {...register('quantity')}
             />
@@ -163,7 +163,7 @@ export function SubscriptionFormDialog({ open, subscription, canSelectCustomer, 
 
           {scheduleType === 'WEEKLY' && (
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 0.5 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                 Delivery Days
               </Typography>
               <ToggleButtonGroup
@@ -172,7 +172,7 @@ export function SubscriptionFormDialog({ open, subscription, canSelectCustomer, 
               >
                 {DELIVERY_DAYS.map((d) => <ToggleButton key={d} value={d}>{d}</ToggleButton>)}
               </ToggleButtonGroup>
-              {deliveryDaysError && <Typography variant="caption" color="error" display="block">{deliveryDaysError}</Typography>}
+              {deliveryDaysError && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{deliveryDaysError}</Typography>}
             </Box>
           )}
 
@@ -180,13 +180,13 @@ export function SubscriptionFormDialog({ open, subscription, canSelectCustomer, 
             <TextField
               label="Start Date" type="date" required fullWidth size="small"
               disabled={isEdit}
-              InputLabelProps={{ shrink: true }}
+              slotProps={{ inputLabel: { shrink: true } }}
               error={!!errors.startDate} helperText={isEdit ? 'Cannot be changed' : errors.startDate?.message}
               {...register('startDate')}
             />
             <TextField
               label="End Date" type="date" fullWidth size="small"
-              InputLabelProps={{ shrink: true }}
+              slotProps={{ inputLabel: { shrink: true } }}
               error={!!errors.endDate} helperText={errors.endDate?.message ?? 'Optional'}
               {...register('endDate')}
             />

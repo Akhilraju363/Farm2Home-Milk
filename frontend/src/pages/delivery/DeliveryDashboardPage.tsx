@@ -4,7 +4,7 @@ import {
 } from '@mui/material'
 import { DataGrid, type GridColDef } from '@mui/x-data-grid'
 import {
-  Search, Refresh, Add, Close, LocalShipping, CheckCircleOutline, SmartToy, Person,
+  Search, Refresh, Add, Close, LocalShipping, CheckCircleOutlined, SmartToy, Person,
   HourglassEmpty,
 } from '@mui/icons-material'
 import { useMemo, useState } from 'react'
@@ -36,8 +36,8 @@ function KpiCard({ label, value, icon }: { label: string; value: number | string
     <Card variant="outlined" sx={{ p: 2, borderRadius: 2, display: 'flex', alignItems: 'center', gap: 1.5 }}>
       <Box sx={{ color: 'primary.main' }}>{icon}</Box>
       <Box>
-        <Typography variant="h6" fontWeight={700}>{value}</Typography>
-        <Typography variant="caption" color="text.secondary">{label}</Typography>
+        <Typography variant="h6" sx={{ fontWeight: 700 }}>{value}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>{label}</Typography>
       </Box>
     </Card>
   )
@@ -160,30 +160,30 @@ export function DeliveryDashboardPage() {
           label="Automatic Assignment: Enabled"
         />
         <Tooltip title="New orders are automatically assigned to the least-loaded active delivery partner on their route. If none is available, the order stays unassigned here for manual assignment.">
-          <Typography variant="caption" color="text.secondary" sx={{ cursor: 'help' }}>What does this mean?</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary', cursor: 'help' }}>What does this mean?</Typography>
         </Tooltip>
       </Box>
 
       <Grid container spacing={2} sx={{ mb: 3 }}>
-        <Grid item xs={6} sm={3}>
-          <KpiCard label="Delivered Today" value={summaryData?.data.data.completedDeliveriesToday ?? '—'} icon={<CheckCircleOutline />} />
+        <Grid size={{ xs: 6, sm: 3 }}>
+          <KpiCard label="Delivered Today" value={summaryData?.data.data.completedDeliveriesToday ?? '—'} icon={<CheckCircleOutlined />} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Assigned" value={assignedCountData?.data.data.totalElements ?? '—'} icon={<LocalShipping />} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Out for Delivery" value={outForDeliveryCountData?.data.data.totalElements ?? '—'} icon={<LocalShipping />} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="This View" value={totalElements} icon={<LocalShipping />} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Orders Waiting for Assignment" value={orderSummaryData?.data.data.pendingOrders ?? '—'} icon={<HourglassEmpty />} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Automatically Assigned" value={autoAssignedCountData?.data.data.totalElements ?? '—'} icon={<SmartToy />} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Manually Assigned" value={manualAssignedCountData?.data.data.totalElements ?? '—'} icon={<Person />} />
         </Grid>
       </Grid>
@@ -202,24 +202,24 @@ export function DeliveryDashboardPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 240, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <TextField
           size="small" label="From" type="date" value={dateFrom}
           onChange={(e) => { setDateFrom(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <TextField
           size="small" label="To" type="date" value={dateTo}
           onChange={(e) => { setDateTo(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <Tooltip title="Refresh">
           <IconButton onClick={() => refetch()} size="small"><Refresh /></IconButton>
@@ -233,7 +233,7 @@ export function DeliveryDashboardPage() {
       ) : !isLoading && assignments.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <LocalShipping sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {hasActiveFilters ? 'No deliveries match your search.' : 'No deliveries found.'}
           </Typography>
           {hasActiveFilters ? (
@@ -261,7 +261,7 @@ export function DeliveryDashboardPage() {
 
       {!isLoading && !isError && totalElements > 0 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3, flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {totalElements.toLocaleString()} deliver{totalElements === 1 ? 'y' : 'ies'} • Page {page + 1} of {Math.max(totalPages, 1)}
           </Typography>
           <Pagination count={totalPages} page={page + 1} onChange={(_e, p) => setPage(p - 1)} color="primary" size="small" />

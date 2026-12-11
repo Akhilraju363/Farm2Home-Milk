@@ -110,8 +110,8 @@ export function CustomersPage() {
             {row.firstName?.[0]}{row.lastName?.[0]}
           </Avatar>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="body2" fontWeight={600} noWrap>{row.firstName} {row.lastName}</Typography>
-            <Typography variant="caption" color="text.secondary">{row.customerCode}</Typography>
+            <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{row.firstName} {row.lastName}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>{row.customerCode}</Typography>
           </Box>
         </Box>
       ),
@@ -119,7 +119,7 @@ export function CustomersPage() {
     { field: 'mobile', headerName: 'Mobile', width: 130 },
     {
       field: 'email', headerName: 'Email', flex: 1, minWidth: 170,
-      renderCell: ({ value }) => value || <Typography variant="body2" color="text.disabled">—</Typography>,
+      renderCell: ({ value }) => value || <Typography variant="body2" sx={{ color: 'text.disabled' }}>—</Typography>,
     },
     {
       field: 'createdAt', headerName: 'Join Date', width: 130,
@@ -156,14 +156,14 @@ export function CustomersPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 280, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <TextField select size="small" label="Status" value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(0) }} sx={{ minWidth: 140 }}>
@@ -175,12 +175,12 @@ export function CustomersPage() {
         <TextField
           size="small" label="Joined From" type="date" value={dateFrom}
           onChange={(e) => { setDateFrom(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 160 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 160 }}
         />
         <TextField
           size="small" label="Joined To" type="date" value={dateTo}
           onChange={(e) => { setDateTo(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 160 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 160 }}
         />
         <Button
           variant="outlined" startIcon={exporting ? <CircularProgress size={16} /> : <Download />}
@@ -200,7 +200,7 @@ export function CustomersPage() {
       ) : !isLoading && customers.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <People sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {hasActiveFilters ? 'No customers match your search.' : 'No customers found.'}
           </Typography>
           {hasActiveFilters && <Button onClick={resetFilters} sx={{ mt: 1 }}>Clear Filters</Button>}
@@ -220,7 +220,7 @@ export function CustomersPage() {
 
       {!isLoading && !isError && totalElements > 0 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3, flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {totalElements.toLocaleString()} customer{totalElements === 1 ? '' : 's'} • Page {page + 1} of {Math.max(totalPages, 1)}
           </Typography>
           <Pagination count={totalPages} page={page + 1} onChange={(_e, p) => setPage(p - 1)} color="primary" size="small" />

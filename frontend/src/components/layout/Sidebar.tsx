@@ -171,10 +171,10 @@ function DrawerContent() {
       <Toolbar sx={{ gap: 1 }}>
         <Agriculture sx={{ color: 'primary.main', fontSize: 28 }} />
         <Box>
-          <Typography variant="subtitle1" fontWeight={700} lineHeight={1.2} color="primary.main">
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.2, color: 'primary.main' }}>
             Farm2Home
           </Typography>
-          <Typography variant="caption" color="text.secondary" lineHeight={1}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1 }}>
             Milk
           </Typography>
         </Box>
@@ -200,7 +200,7 @@ function DrawerContent() {
                 }}
               >
                 <ListItemIcon sx={{ minWidth: 36 }}>{item.icon}</ListItemIcon>
-                <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: 14 }} />
+                <ListItemText primary={item.label} slotProps={{ primary: { sx: { fontSize: 14 } } }} />
               </ListItemButton>
             </Tooltip>
           )
@@ -222,17 +222,17 @@ function DrawerContent() {
             }}
           >
             <ListItemIcon sx={{ minWidth: 36 }}>{SETTINGS_ITEM.icon}</ListItemIcon>
-            <ListItemText primary={SETTINGS_ITEM.label} primaryTypographyProps={{ fontSize: 14 }} />
+            <ListItemText primary={SETTINGS_ITEM.label} slotProps={{ primary: { sx: { fontSize: 14 } } }} />
             {settingsOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
           </ListItemButton>
           {settingsOpen && (
             <List disablePadding sx={{ pl: 2 }}>
               <ListItemButton selected={pathname === '/settings/farm-business'} onClick={() => navigate('/settings/farm-business')} sx={{ borderRadius: 1.5 }}>
-                <ListItemIcon sx={{ minWidth: 32 }}><FarmIcon fontSize="small" /></ListItemIcon><ListItemText primary="Farm & Business" primaryTypographyProps={{ fontSize: 13 }} />
+                <ListItemIcon sx={{ minWidth: 32 }}><FarmIcon fontSize="small" /></ListItemIcon><ListItemText primary="Farm & Business" slotProps={{ primary: { sx: { fontSize: 13 } } }} />
               </ListItemButton>
               {canManageLocationMaster && (
                 <ListItemButton selected={pathname.startsWith('/settings/location-master')} onClick={() => navigate('/settings/location-master')} sx={{ borderRadius: 1.5 }}>
-                  <ListItemIcon sx={{ minWidth: 32 }}><LocationCity fontSize="small" /></ListItemIcon><ListItemText primary="Location Master" primaryTypographyProps={{ fontSize: 13 }} />
+                  <ListItemIcon sx={{ minWidth: 32 }}><LocationCity fontSize="small" /></ListItemIcon><ListItemText primary="Location Master" slotProps={{ primary: { sx: { fontSize: 13 } } }} />
                 </ListItemButton>
               )}
             </List>
@@ -246,7 +246,7 @@ function DrawerContent() {
         <Divider sx={{ my: 1.5 }} />
         <ListItemButton onClick={handleLogout} sx={{ borderRadius: 1.5, color: 'error.main' }}>
           <ListItemIcon sx={{ minWidth: 36, color: 'error.main' }}><Logout fontSize="small" /></ListItemIcon>
-          <ListItemText primary="Logout" primaryTypographyProps={{ fontSize: 14 }} />
+          <ListItemText primary="Logout" slotProps={{ primary: { sx: { fontSize: 14 } } }} />
         </ListItemButton>
       </Box>
     </Box>

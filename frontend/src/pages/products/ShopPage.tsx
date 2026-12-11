@@ -2,7 +2,7 @@ import {
   Box, TextField, MenuItem, InputAdornment, IconButton, Grid, Paper, Typography, Button,
   Pagination, Alert, CircularProgress, Chip,
 } from '@mui/material'
-import { Search, Close, Storefront, CheckCircle, LocationOn, HelpOutline } from '@mui/icons-material'
+import { Search, Close, Storefront, CheckCircle, LocationOn, HelpOutlined } from '@mui/icons-material'
 import { useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../../components/common/PageHeader'
@@ -117,20 +117,20 @@ export function ShopPage() {
         <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
           <LocationOn color="action" sx={{ mt: 0.25 }} />
           <Box>
-            <Typography variant="caption" color="text.secondary" display="block">Delivering to</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Delivering to</Typography>
             {defaultAddress ? (
-              <Typography variant="body2" fontWeight={600}>
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>
                 {defaultAddress.addressLine1}, {defaultAddress.city}
               </Typography>
             ) : (
-              <Typography variant="body2" color="text.secondary">No delivery address set</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>No delivery address set</Typography>
             )}
             {!availabilityLoading && (
               availability?.deliveryAvailable === true ? (
                 <Box sx={{ mt: 0.5, display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
                   <Chip size="small" color="success" icon={<CheckCircle sx={{ fontSize: 14 }} />} label="Delivery available" />
                   {availability.routeName && (
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       Estimated delivery area: <strong>{availability.routeName}</strong>
                     </Typography>
                   )}
@@ -138,13 +138,13 @@ export function ShopPage() {
               ) : availability?.deliveryAvailable === false ? (
                 <Box sx={{ mt: 0.5 }}>
                   <Chip size="small" color="error" label="Delivery unavailable" />
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                     You are {availability.distanceKm} km from Farm2Home. Our current delivery radius is {availability.deliveryRadiusKm} km.
                   </Typography>
                 </Box>
               ) : (
                 <Chip
-                  size="small" variant="outlined" icon={<HelpOutline sx={{ fontSize: 14 }} />}
+                  size="small" variant="outlined" icon={<HelpOutlined sx={{ fontSize: 14 }} />}
                   label={availability?.message ?? 'Delivery availability unknown'} sx={{ mt: 0.5 }}
                 />
               )
@@ -161,14 +161,14 @@ export function ShopPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 260, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <TextField select size="small" label="Category" value={categoryFilter}
           onChange={(e) => { setCategoryFilter(e.target.value); setPage(0) }} sx={{ minWidth: 160 }}>
@@ -188,24 +188,24 @@ export function ShopPage() {
       ) : isLoading ? (
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8, gap: 2 }}>
           <CircularProgress />
-          <Typography variant="body2" color="text.secondary">Loading products…</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>Loading products…</Typography>
         </Box>
       ) : products.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <Storefront sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {hasActiveFilters ? 'No products match your search.' : 'No products available'}
           </Typography>
           {hasActiveFilters && <Button onClick={resetFilters} sx={{ mt: 1 }}>Clear Filters</Button>}
         </Paper>
       ) : (
         <>
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'right', mb: 1 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'right', mb: 1 }}>
             Showing {products.length} of {totalElements.toLocaleString()} product{totalElements === 1 ? '' : 's'}
           </Typography>
           <Grid container spacing={2}>
             {products.map((p) => (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={p.id}>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={p.id}>
                 <ShopProductCard product={p} />
               </Grid>
             ))}

@@ -80,21 +80,20 @@ export function ProductCard({ product, canWrite, onEdit, onToggleActive }: Props
       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 0.75 }}>
         <Typography
           variant="subtitle1"
-          fontWeight={700}
-          sx={{ cursor: 'pointer' }}
+          sx={{ fontWeight: 700, cursor: 'pointer' }}
           onClick={() => navigate(`/products/${product.id}`)}
         >
           {product.name}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {product.categoryName ?? 'Uncategorized'}
         </Typography>
-        <Typography variant="h6" fontWeight={700} color="primary.main">
-          {formatCurrency(product.price)} <Typography component="span" variant="body2" color="text.secondary">/ {product.unit}</Typography>
+        <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main' }}>
+          {formatCurrency(product.price)} <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>/ {product.unit}</Typography>
         </Typography>
 
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 0.5 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {product.stockQuantity} {product.unit} in stock
           </Typography>
           <Chip

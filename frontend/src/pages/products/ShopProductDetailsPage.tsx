@@ -89,7 +89,7 @@ export function ShopProductDetailsPage() {
       <IconButton onClick={() => navigate('/products')} sx={{ mb: 2 }}><ArrowBack /></IconButton>
 
       <Grid container spacing={3}>
-        <Grid item xs={12} md={5}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Box
             sx={{
               width: '100%', height: { xs: 260, md: 340 }, bgcolor: 'action.hover', borderRadius: 2,
@@ -111,7 +111,7 @@ export function ShopProductDetailsPage() {
           </Box>
         </Grid>
 
-        <Grid item xs={12} md={7}>
+        <Grid size={{ xs: 12, md: 7 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
             {product.categoryName && <Chip label={product.categoryName} size="small" variant="outlined" />}
             <Chip
@@ -120,24 +120,24 @@ export function ShopProductDetailsPage() {
               color={product.availability ? 'success' : 'default'}
             />
           </Box>
-          <Typography variant="h4" fontWeight={700} gutterBottom>{product.name}</Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700 }} gutterBottom>{product.name}</Typography>
 
           {ratingSummary && ratingSummary.totalReviews > 0 && (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
               <Rating value={ratingSummary.averageRating} precision={0.1} readOnly size="small" />
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {ratingSummary.averageRating.toFixed(1)} ({ratingSummary.totalReviews} review{ratingSummary.totalReviews === 1 ? '' : 's'})
               </Typography>
             </Box>
           )}
 
           {product.description && (
-            <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>{product.description}</Typography>
+            <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>{product.description}</Typography>
           )}
 
-          <Typography variant="h4" fontWeight={700} sx={{ mb: 3 }}>
+          <Typography variant="h4" sx={{ fontWeight: 700, mb: 3 }}>
             {formatCurrency(product.price)}
-            <Typography component="span" variant="body1" color="text.secondary"> / {PRODUCT_UNIT_LABELS[product.unit]}</Typography>
+            <Typography component="span" variant="body1" sx={{ color: 'text.secondary' }}> / {PRODUCT_UNIT_LABELS[product.unit]}</Typography>
           </Typography>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
@@ -145,7 +145,7 @@ export function ShopProductDetailsPage() {
               <IconButton size="small" onClick={() => setCartQuantity((q) => Math.max(1, q - 1))} disabled={!product.availability}>
                 <Remove fontSize="small" />
               </IconButton>
-              <Typography variant="body2" fontWeight={600} sx={{ minWidth: 28, textAlign: 'center' }}>{cartQuantity}</Typography>
+              <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 28, textAlign: 'center' }}>{cartQuantity}</Typography>
               <IconButton size="small" onClick={() => setCartQuantity((q) => Math.min(50, q + 1))} disabled={!product.availability}>
                 <Add fontSize="small" />
               </IconButton>
@@ -172,15 +172,15 @@ export function ShopProductDetailsPage() {
       <BuyNowDialog open={buyNowOpen} product={product} onClose={() => setBuyNowOpen(false)} />
 
       <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, mt: 4 }}>
-        <Typography variant="subtitle1" fontWeight={700} gutterBottom>Ratings & Reviews</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} gutterBottom>Ratings & Reviews</Typography>
         <Divider sx={{ mb: 2 }} />
 
         {ratingSummary && ratingSummary.totalReviews > 0 ? (
           <Box sx={{ display: 'flex', gap: 4, flexWrap: 'wrap', mb: 3 }}>
             <Box sx={{ textAlign: 'center', minWidth: 120 }}>
-              <Typography variant="h3" fontWeight={700}>{ratingSummary.averageRating.toFixed(1)}</Typography>
+              <Typography variant="h3" sx={{ fontWeight: 700 }}>{ratingSummary.averageRating.toFixed(1)}</Typography>
               <Rating value={ratingSummary.averageRating} precision={0.1} readOnly />
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
                 {ratingSummary.totalReviews} review{ratingSummary.totalReviews === 1 ? '' : 's'}
               </Typography>
             </Box>
@@ -192,14 +192,14 @@ export function ShopProductDetailsPage() {
                   <Box key={star} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
                     <Typography variant="caption" sx={{ width: 12 }}>{star}</Typography>
                     <LinearProgress variant="determinate" value={pct} sx={{ flex: 1, height: 6, borderRadius: 1 }} />
-                    <Typography variant="caption" color="text.secondary" sx={{ width: 24, textAlign: 'right' }}>{count}</Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', width: 24, textAlign: 'right' }}>{count}</Typography>
                   </Box>
                 )
               })}
             </Box>
           </Box>
         ) : (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>No reviews yet</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>No reviews yet</Typography>
         )}
 
         {reviewsLoading ? (
@@ -212,15 +212,15 @@ export function ShopProductDetailsPage() {
                   primary={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                       <Rating value={r.rating} size="small" readOnly />
-                      <Typography variant="body2" fontWeight={600}>{r.customerDisplayName ?? 'Customer'}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{r.customerDisplayName ?? 'Customer'}</Typography>
                     </Box>
                   }
                   secondary={
                     <>
                       {r.reviewText && (
-                        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{r.reviewText}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>{r.reviewText}</Typography>
                       )}
-                      <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                         {formatDateTime(r.createdAt)}
                       </Typography>
                     </>

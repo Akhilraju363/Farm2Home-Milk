@@ -1,5 +1,5 @@
 import { Box, Button, Typography, Chip } from '@mui/material'
-import { MyLocation, LocationOff, GpsFixed, GpsOff, ErrorOutline } from '@mui/icons-material'
+import { MyLocation, LocationOff, GpsFixed, GpsOff, ErrorOutlined } from '@mui/icons-material'
 import { useLocationSharing } from '../../hooks/useLocationSharing'
 import { formatDateTime } from '../../utils/formatters'
 
@@ -8,9 +8,9 @@ const STATUS_META: Record<string, { label: string; color: 'default' | 'success' 
   requesting: { label: 'Requesting location permission…', color: 'warning', icon: <GpsFixed fontSize="small" /> },
   active:     { label: 'Location sharing is active',      color: 'success', icon: <GpsFixed fontSize="small" /> },
   paused:     { label: 'Location sharing is paused',      color: 'default', icon: <GpsOff fontSize="small" /> },
-  denied:     { label: 'Location permission denied',      color: 'error',   icon: <ErrorOutline fontSize="small" /> },
-  unavailable:{ label: 'Location unavailable on this device', color: 'error', icon: <ErrorOutline fontSize="small" /> },
-  error:      { label: 'Could not send location',         color: 'error',   icon: <ErrorOutline fontSize="small" /> },
+  denied:     { label: 'Location permission denied',      color: 'error',   icon: <ErrorOutlined fontSize="small" /> },
+  unavailable:{ label: 'Location unavailable on this device', color: 'error', icon: <ErrorOutlined fontSize="small" /> },
+  error:      { label: 'Could not send location',         color: 'error',   icon: <ErrorOutlined fontSize="small" /> },
 }
 
 /** Embedded in a delivery card only while the assignment is OUT_FOR_DELIVERY (see
@@ -37,12 +37,12 @@ export function LocationSharingControl({ assignmentId }: { assignmentId: string 
         )}
       </Box>
       {lastUpdatedAt && (
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.75 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
           Last updated: {formatDateTime(lastUpdatedAt.toISOString())}
         </Typography>
       )}
       {errorMessage && (
-        <Typography variant="caption" color="error" display="block" sx={{ mt: 0.5 }}>
+        <Typography variant="caption" color="error" sx={{ display: 'block', mt: 0.5 }}>
           {errorMessage}
         </Typography>
       )}

@@ -82,33 +82,32 @@ export function BuyNowDialog({ open, product, onClose }: Props) {
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Buy Now</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Buy Now</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
 
-          <Typography variant="subtitle1" fontWeight={700}>{product.name}</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{product.name}</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {formatCurrency(product.price)} / {PRODUCT_UNIT_LABELS[product.unit]}
           </Typography>
 
           <TextField
             label="Quantity" type="number" required fullWidth size="small"
-            inputProps={{ min: 1, max: 50, step: 1 }}
+            slotProps={{ htmlInput: { min: 1, max: 50, step: 1 } }}
             error={!!errors.quantity} helperText={errors.quantity?.message}
             {...register('quantity')}
           />
 
           <TextField
             label="Delivery Date" type="date" required fullWidth size="small"
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ min: dayjs().format('YYYY-MM-DD') }}
+            slotProps={{ htmlInput: { min: dayjs().format('YYYY-MM-DD') }, inputLabel: { shrink: true } }}
             error={!!errors.orderDate} helperText={errors.orderDate?.message}
             {...register('orderDate')}
           />
 
           {estimatedTotal !== undefined && (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Estimated total: <strong>{formatCurrency(estimatedTotal)}</strong>
             </Typography>
           )}

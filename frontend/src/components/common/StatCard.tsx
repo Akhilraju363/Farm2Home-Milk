@@ -25,10 +25,10 @@ export function StatCard({ title, value, subtitle, icon, color = '#2E7D32', sx }
           {icon}
         </Box>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="body2" color="text.secondary" noWrap>{title}</Typography>
-          <Typography variant="h5" fontWeight={700} lineHeight={1.3}>{value}</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>{title}</Typography>
+          <Typography variant="h5" sx={{ fontWeight: 700, lineHeight: 1.3 }}>{value}</Typography>
           {subtitle && (
-            <Typography variant="caption" color="text.secondary">{subtitle}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>{subtitle}</Typography>
           )}
         </Box>
       </CardContent>

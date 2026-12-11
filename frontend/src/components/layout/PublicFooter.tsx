@@ -14,28 +14,27 @@ export function PublicFooter({ variant = 'full' }: Props) {
   const year = new Date().getFullYear()
 
   const links = (
-    <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap justifyContent="center">
-      <Typography component={RouterLink} to="/privacy" variant="caption" color="text.secondary" sx={{ textDecoration: 'none' }}>
+    <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'center' }}>
+      <Typography component={RouterLink} to="/privacy" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
         Privacy Notice
       </Typography>
-      <Typography component={RouterLink} to="/terms" variant="caption" color="text.secondary" sx={{ textDecoration: 'none' }}>
+      <Typography component={RouterLink} to="/terms" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
         Terms & Conditions
       </Typography>
-      <Typography component={RouterLink} to="/cookie-policy" variant="caption" color="text.secondary" sx={{ textDecoration: 'none' }}>
+      <Typography component={RouterLink} to="/cookie-policy" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
         Cookie Policy
       </Typography>
-      <Typography component={RouterLink} to="/refund-policy" variant="caption" color="text.secondary" sx={{ textDecoration: 'none' }}>
+      <Typography component={RouterLink} to="/refund-policy" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
         Refund & Cancellation Policy
       </Typography>
-      <Typography component={RouterLink} to="/data-rights-request" variant="caption" color="text.secondary" sx={{ textDecoration: 'none' }}>
+      <Typography component={RouterLink} to="/data-rights-request" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
         Data Rights / Grievance
       </Typography>
       <Typography
         component="a"
         href={`mailto:${GRIEVANCE_OFFICER.email}`}
         variant="caption"
-        color="text.secondary"
-        sx={{ textDecoration: 'none' }}
+        sx={{ color: 'text.secondary', textDecoration: 'none' }}
       >
         Grievance Officer: {GRIEVANCE_OFFICER.email}
       </Typography>
@@ -46,7 +45,7 @@ export function PublicFooter({ variant = 'full' }: Props) {
     return (
       <Box sx={{ mt: 1.5, textAlign: 'center' }}>
         {links}
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
           © {year} Farm2Home Milk. All rights reserved.
         </Typography>
       </Box>
@@ -55,10 +54,10 @@ export function PublicFooter({ variant = 'full' }: Props) {
 
   return (
     <Box component="footer" sx={{ mt: 4, pt: 3, pb: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-      <Stack spacing={1.5} alignItems="center">
+      <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
         {links}
         <Divider flexItem sx={{ maxWidth: 200 }} />
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           © {year} Farm2Home Milk. All rights reserved.
         </Typography>
       </Stack>

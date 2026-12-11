@@ -111,7 +111,7 @@ export function FarmFormDialog({ open, farm, onClose, onSaved }: Props) {
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Farm' : 'Register Farm'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Farm' : 'Register Farm'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
@@ -134,10 +134,10 @@ export function FarmFormDialog({ open, farm, onClose, onSaved }: Props) {
                 {imagePreview ? 'Replace Image' : 'Upload Image'}
               </Button>
               <input ref={fileInputRef} type="file" accept={ACCEPTED_IMAGE_TYPES.join(',')} hidden onChange={handleFileSelect} />
-              <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                 JPEG, PNG, or WEBP. Max 5 MB.
               </Typography>
-              {imageError && <Typography variant="caption" color="error" display="block">{imageError}</Typography>}
+              {imageError && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{imageError}</Typography>}
             </Box>
           </Box>
 

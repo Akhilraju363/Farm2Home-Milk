@@ -14,8 +14,8 @@ import type { Customer } from '../../types/customer.types'
 function KpiCard({ label, value }: { label: string; value: string }) {
   return (
     <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 2, textAlign: 'center' }}>
-      <Typography variant="h6" fontWeight={700} color="primary.main">{value}</Typography>
-      <Typography variant="caption" color="text.secondary">{label}</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main' }}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>{label}</Typography>
     </Card>
   )
 }
@@ -78,12 +78,12 @@ export function PaymentReportsPage() {
         <TextField
           size="small" label="From" type="date" value={dateFrom}
           onChange={(e) => setDateFrom(e.target.value)}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <TextField
           size="small" label="To" type="date" value={dateTo}
           onChange={(e) => setDateTo(e.target.value)}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <Button
           variant="outlined" startIcon={exporting === 'CSV' ? <CircularProgress size={16} /> : <Download />}
@@ -106,23 +106,23 @@ export function PaymentReportsPage() {
       </Box>
 
       <Grid container spacing={2} sx={{ mb: 3 }}>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Today's Revenue" value={formatCurrency(summaryData?.data.data.revenueToday ?? 0)} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Monthly Revenue" value={formatCurrency(summaryData?.data.data.revenueThisMonth ?? 0)} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Total Payments (filtered)" value={(reportSummary?.totalPayments ?? 0).toLocaleString()} />
         </Grid>
-        <Grid item xs={6} sm={3}>
+        <Grid size={{ xs: 6, sm: 3 }}>
           <KpiCard label="Successful Amount (filtered)" value={formatCurrency(reportSummary?.successAmount ?? 0)} />
         </Grid>
       </Grid>
 
       <Grid container spacing={2}>
         {PAYMENT_STATUSES.map((status, i) => (
-          <Grid item xs={6} sm={3} key={status}>
+          <Grid size={{ xs: 6, sm: 3 }} key={status}>
             <KpiCard
               label={`${PAYMENT_STATUS_LABELS[status]} Payments`}
               value={(statusCountQueries[i].data?.data.data.totalElements ?? 0).toLocaleString()}

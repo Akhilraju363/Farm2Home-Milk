@@ -70,11 +70,11 @@ export function ForgotPasswordPage() {
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Agriculture />
-          <Typography variant="h6" fontWeight={700}>Farm2Home</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>Farm2Home</Typography>
         </Box>
 
         <Box>
-          <Typography variant="h4" fontWeight={700} lineHeight={1.25}>
+          <Typography variant="h4" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
             Secure Your Freshness.
           </Typography>
           <Typography variant="body2" sx={{ mt: 1.5, opacity: 0.9, maxWidth: 380 }}>
@@ -88,8 +88,8 @@ export function ForgotPasswordPage() {
           {sent ? (
             <>
               <MarkEmailRead sx={{ fontSize: 40, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h5" fontWeight={700} mb={1}>Check your phone</Typography>
-              <Typography variant="body2" color="text.secondary" mb={3}>
+              <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>Check your phone</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
                 If that email or mobile number is registered with us, we've sent a verification code to it.
               </Typography>
               <Button component={RouterLink} to="/login" variant="contained" fullWidth size="large" sx={{ py: 1.5 }}>
@@ -98,8 +98,8 @@ export function ForgotPasswordPage() {
             </>
           ) : (
             <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
-              <Typography variant="h5" fontWeight={700} mb={0.5}>Forgot Password?</Typography>
-              <Typography variant="body2" color="text.secondary" mb={3}>
+              <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>Forgot Password?</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
                 No worries! Enter your registered email or mobile number and we'll send you a verification code.
               </Typography>
 
@@ -110,13 +110,13 @@ export function ForgotPasswordPage() {
                 fullWidth
                 margin="normal"
                 sx={fieldSx}
-                InputProps={{
+                slotProps={{ input: {
                   startAdornment: (
                     <InputAdornment position="start">
                       <ContactMail fontSize="small" color="action" />
                     </InputAdornment>
                   ),
-                }}
+                } }}
                 error={!!errors.identifier}
                 helperText={errors.identifier?.message}
                 {...register('identifier')}
@@ -134,7 +134,7 @@ export function ForgotPasswordPage() {
               </Button>
 
               <Typography variant="body2" sx={{ textAlign: 'center' }}>
-                <Typography component={RouterLink} to="/login" variant="body2" color="primary.main" fontWeight={700} sx={{ textDecoration: 'none' }}>
+                <Typography component={RouterLink} to="/login" variant="body2" sx={{ color: 'primary.main', fontWeight: 700, textDecoration: 'none' }}>
                   ← Back to Login
                 </Typography>
               </Typography>

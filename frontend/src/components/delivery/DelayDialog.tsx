@@ -27,7 +27,7 @@ export function DelayDialog({ open, loading, serverError, onClose, onConfirm }: 
 
   return (
     <Dialog open={open} onClose={loading ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Notify Delay</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Notify Delay</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {serverError && <Alert severity="error">{serverError}</Alert>}
         <Alert severity="info" sx={{ fontSize: 13 }}>

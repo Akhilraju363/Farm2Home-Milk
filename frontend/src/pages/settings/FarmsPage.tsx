@@ -55,7 +55,7 @@ function BusinessSettingsCard({ canWrite }: { canWrite: boolean }) {
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <MyLocation color="primary" fontSize="small" />
-          <Typography variant="subtitle1" fontWeight={700}>Delivery Coverage</Typography>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Delivery Coverage</Typography>
         </Box>
         {canWrite && !editing && settings && (
           <Button size="small" startIcon={<Edit fontSize="small" />} onClick={startEdit}>Edit</Button>
@@ -92,8 +92,8 @@ function BusinessSettingsCard({ canWrite }: { canWrite: boolean }) {
               already had an edit flow before this address existed). */}
           {(settings.addressLine || settings.locality || settings.city) && (
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">Address</Typography>
-              <Typography variant="body1" fontWeight={600}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Address</Typography>
+              <Typography variant="body1" sx={{ fontWeight: 600 }}>
                 {[settings.addressLine, settings.locality, settings.city].filter(Boolean).join(', ')}
                 {settings.district ? `, ${settings.district}` : ''}
                 {settings.state ? `, ${settings.state}` : ''}
@@ -103,16 +103,16 @@ function BusinessSettingsCard({ canWrite }: { canWrite: boolean }) {
           )}
           <Box sx={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">Delivery Radius</Typography>
-              <Typography variant="body1" fontWeight={600}>{settings.deliveryRadiusKm} KM</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Delivery Radius</Typography>
+              <Typography variant="body1" sx={{ fontWeight: 600 }}>{settings.deliveryRadiusKm} KM</Typography>
             </Box>
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">Farm Location (Latitude)</Typography>
-              <Typography variant="body1" fontWeight={600}>{settings.farmLatitude}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Farm Location (Latitude)</Typography>
+              <Typography variant="body1" sx={{ fontWeight: 600 }}>{settings.farmLatitude}</Typography>
             </Box>
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">Farm Location (Longitude)</Typography>
-              <Typography variant="body1" fontWeight={600}>{settings.farmLongitude}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Farm Location (Longitude)</Typography>
+              <Typography variant="body1" sx={{ fontWeight: 600 }}>{settings.farmLongitude}</Typography>
             </Box>
           </Box>
         </Box>
@@ -187,7 +187,7 @@ export function FarmsPage() {
     { field: 'ownerName', headerName: 'Owner', flex: 1, minWidth: 160 },
     {
       field: 'location', headerName: 'Location', flex: 1, minWidth: 160,
-      renderCell: ({ value }) => value || <Typography variant="body2" color="text.disabled">—</Typography>,
+      renderCell: ({ value }) => value || <Typography variant="body2" sx={{ color: 'text.disabled' }}>—</Typography>,
     },
     {
       field: 'createdAt', headerName: 'Registered', width: 140,
@@ -220,14 +220,14 @@ export function FarmsPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 260, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <Tooltip title="Refresh">
           <IconButton onClick={() => refetch()} size="small"><Refresh /></IconButton>
@@ -237,7 +237,7 @@ export function FarmsPage() {
       {!isLoading && farms.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <Agriculture sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {debouncedSearch ? 'No farms match your search.' : 'No farms have been registered yet.'}
           </Typography>
           {canWrite && !debouncedSearch && (

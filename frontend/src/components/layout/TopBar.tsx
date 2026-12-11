@@ -71,12 +71,12 @@ function NotificationBell() {
         onClose={() => setAnchor(null)}
         slotProps={{ paper: { sx: { width: 360, maxHeight: 420 } } }}
       >
-        <Typography variant="subtitle2" fontWeight={700} sx={{ px: 2, pt: 1, pb: 0.5 }}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 700, px: 2, pt: 1, pb: 0.5 }}>
           {admin ? 'Recent Notifications' : 'Your Notifications'}
         </Typography>
         <Divider />
         {notifications.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 3, textAlign: 'center' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', px: 2, py: 3, textAlign: 'center' }}>
             Nothing recent
           </Typography>
         ) : (
@@ -88,8 +88,8 @@ function NotificationBell() {
             >
               <ListItemIcon sx={{ minWidth: 32 }}>{CHANNEL_ICONS[n.channel]}</ListItemIcon>
               <Box sx={{ minWidth: 0, flex: 1 }}>
-                <Typography variant="body2" noWrap fontWeight={!admin && !n.read ? 700 : 400}>{n.subject || n.recipient}</Typography>
-                <Typography variant="caption" color="text.secondary">{formatDateTime(n.createdAt)}</Typography>
+                <Typography variant="body2" noWrap sx={{ fontWeight: !admin && !n.read ? 700 : 400 }}>{n.subject || n.recipient}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(n.createdAt)}</Typography>
               </Box>
               <Chip label={n.status} size="small" color={STATUS_COLOR[n.status]} sx={{ ml: 1, fontSize: 10 }} />
             </MenuItem>
@@ -102,7 +102,7 @@ function NotificationBell() {
           <>
             <Divider />
             <MenuItem onClick={() => { setAnchor(null); navigate('/notifications') }} sx={{ justifyContent: 'center' }}>
-              <Typography variant="body2" color="primary.main" fontWeight={600}>View all</Typography>
+              <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>View all</Typography>
             </MenuItem>
           </>
         )}
@@ -173,7 +173,7 @@ export function TopBar({ onMenuClick, title }: Props) {
         <IconButton edge="start" onClick={onMenuClick} sx={{ mr: 2, display: { sm: 'none' } }} aria-label="Open navigation menu">
           <MenuIcon />
         </IconButton>
-        <Typography variant="h6" fontWeight={600} sx={{ mr: 3, display: { xs: 'none', md: 'block' } }}>
+        <Typography variant="h6" sx={{ fontWeight: 600, mr: 3, display: { xs: 'none', md: 'block' } }}>
           {title}
         </Typography>
 
@@ -206,8 +206,8 @@ export function TopBar({ onMenuClick, title }: Props) {
         <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)}>
           <MenuItem disabled sx={{ opacity: '1 !important' }}>
             <Box>
-              <Typography variant="body2" fontWeight={600}>{user?.username ?? 'User'}</Typography>
-              <Typography variant="caption" color="text.secondary">{user?.mobile}</Typography>
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>{user?.username ?? 'User'}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>{user?.mobile}</Typography>
             </Box>
           </MenuItem>
           <Divider />

@@ -11,9 +11,9 @@ export function PageHeader({ title, subtitle, action }: Props) {
   return (
     <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', mb: 3 }}>
       <Box>
-        <Typography variant="h5" fontWeight={700}>{title}</Typography>
+        <Typography variant="h5" sx={{ fontWeight: 700 }}>{title}</Typography>
         {subtitle && (
-          <Typography variant="body2" color="text.secondary" mt={0.5}>{subtitle}</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>{subtitle}</Typography>
         )}
       </Box>
       {action && (

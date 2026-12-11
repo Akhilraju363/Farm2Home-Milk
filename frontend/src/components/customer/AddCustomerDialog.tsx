@@ -70,7 +70,7 @@ export function AddCustomerDialog({ open, onClose, onSaved }: Props) {
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Add Customer</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Add Customer</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}

@@ -54,11 +54,11 @@ export function PaymentMethodSelector({ value, onChange, methods = CUSTOMER_PAYM
               borderWidth: selected ? 2 : 1,
             }}
           >
-            <Radio value={m} disabled={disabled} size="small" sx={{ p: 0.5 }} inputProps={{ 'aria-label': OPTIONS[m].title }} />
+            <Radio value={m} disabled={disabled} size="small" sx={{ p: 0.5 }} slotProps={{ input: { 'aria-label': OPTIONS[m].title } }} />
             {OPTIONS[m].icon}
             <Box sx={{ minWidth: 0 }}>
-              <Typography variant="body2" fontWeight={700}>{OPTIONS[m].title}</Typography>
-              <Typography variant="caption" color="text.secondary">{OPTIONS[m].description}</Typography>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>{OPTIONS[m].title}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>{OPTIONS[m].description}</Typography>
             </Box>
           </Paper>
         )

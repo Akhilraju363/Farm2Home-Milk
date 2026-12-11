@@ -142,7 +142,7 @@ export function ProductFormDialog({ open, product, onClose, onSaved }: Props) {
 
   return (
     <Dialog open={open} onClose={busy ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Product' : 'Add Product'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Product' : 'Add Product'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
@@ -165,10 +165,10 @@ export function ProductFormDialog({ open, product, onClose, onSaved }: Props) {
                 {imagePreview ? 'Replace Image' : 'Upload Image'}
               </Button>
               <input ref={fileInputRef} type="file" accept={ACCEPTED_IMAGE_TYPES.join(',')} hidden onChange={handleFileSelect} />
-              <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                 JPEG, PNG, or WEBP. Max 5 MB.
               </Typography>
-              {imageError && <Typography variant="caption" color="error" display="block">{imageError}</Typography>}
+              {imageError && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{imageError}</Typography>}
             </Box>
           </Box>
 
@@ -229,7 +229,7 @@ export function ProductFormDialog({ open, product, onClose, onSaved }: Props) {
 
           <TextField
             label="Price (₹)" type="number" required fullWidth size="small"
-            inputProps={{ step: '0.01', min: 0 }}
+            slotProps={{ htmlInput: { step: '0.01', min: 0 } }}
             error={!!errors.price} helperText={errors.price?.message}
             {...register('price')}
           />
@@ -237,13 +237,13 @@ export function ProductFormDialog({ open, product, onClose, onSaved }: Props) {
           <Box sx={{ display: 'flex', gap: 2 }}>
             <TextField
               label="Stock Quantity" type="number" fullWidth size="small"
-              inputProps={{ min: 0 }}
+              slotProps={{ htmlInput: { min: 0 } }}
               error={!!errors.stockQuantity} helperText={errors.stockQuantity?.message}
               {...register('stockQuantity')}
             />
             <TextField
               label="Minimum Stock Quantity" type="number" fullWidth size="small"
-              inputProps={{ min: 0 }}
+              slotProps={{ htmlInput: { min: 0 } }}
               error={!!errors.minimumStockQuantity} helperText={errors.minimumStockQuantity?.message}
               {...register('minimumStockQuantity')}
             />

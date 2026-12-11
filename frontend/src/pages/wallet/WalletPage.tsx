@@ -57,29 +57,29 @@ export function WalletPage() {
 
   return (
     <Box>
-      <Typography variant="h5" fontWeight={700} mb={0.5}>My Wallet</Typography>
-      <Typography variant="body2" color="text.secondary" mb={3}>Your Farm2Home in-app wallet.</Typography>
+      <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>My Wallet</Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>Your Farm2Home in-app wallet.</Typography>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={5}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, mb: 2 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1 }}>
               <AccountBalanceWallet color="primary" />
-              <Typography variant="subtitle1" fontWeight={700}>Current Balance</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Current Balance</Typography>
             </Box>
             {walletLoading ? (
               <Skeleton width={140} height={48} />
             ) : (
-              <Typography variant="h4" fontWeight={700}>{formatCurrency(wallet?.balance ?? 0)}</Typography>
+              <Typography variant="h4" sx={{ fontWeight: 700 }}>{formatCurrency(wallet?.balance ?? 0)}</Typography>
             )}
           </Paper>
 
           <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
-            <Typography variant="subtitle1" fontWeight={700} mb={2}>Top Up Wallet</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>Top Up Wallet</Typography>
             {serverError && <Alert severity="error" sx={{ mb: 2 }}>{serverError}</Alert>}
             <TextField
               label="Amount" type="number" fullWidth size="small" sx={{ mb: 2 }}
-              inputProps={{ min: 1, step: '0.01' }}
+              slotProps={{ htmlInput: { min: 1, step: '0.01' } }}
               error={!!fieldError} helperText={fieldError || 'Minimum ₹1.00'}
               value={amount} onChange={(e) => setAmount(e.target.value)}
             />
@@ -96,13 +96,13 @@ export function WalletPage() {
           </Paper>
         </Grid>
 
-        <Grid item xs={12} md={7}>
+        <Grid size={{ xs: 12, md: 7 }}>
           <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
-            <Typography variant="subtitle1" fontWeight={700} mb={2}>Transaction History</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>Transaction History</Typography>
             {txLoading ? (
               <Skeleton variant="rectangular" height={200} sx={{ borderRadius: 1 }} />
             ) : transactions.length === 0 ? (
-              <Typography variant="body2" color="text.secondary" sx={{ py: 4, textAlign: 'center' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', py: 4, textAlign: 'center' }}>
                 No transactions yet.
               </Typography>
             ) : (
@@ -117,7 +117,7 @@ export function WalletPage() {
                         primary={t.description || (t.transactionType === 'CREDIT' ? 'Credit' : 'Debit')}
                         secondary={formatDateTime(t.createdAt)}
                       />
-                      <Typography variant="body2" fontWeight={700} color={t.transactionType === 'CREDIT' ? 'success.main' : 'error.main'}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, color: t.transactionType === 'CREDIT' ? 'success.main' : 'error.main' }}>
                         {t.transactionType === 'CREDIT' ? '+' : '-'}{formatCurrency(t.amount)}
                       </Typography>
                     </ListItem>
@@ -125,7 +125,7 @@ export function WalletPage() {
                 </List>
                 {totalPages > 1 && (
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 2 }}>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       {totalElements.toLocaleString()} transaction{totalElements === 1 ? '' : 's'}
                     </Typography>
                     <Pagination count={totalPages} page={page + 1} onChange={(_e, p) => setPage(p - 1)} color="primary" size="small" />

@@ -42,8 +42,8 @@ export function LocationSelect({
     helperText = (
       <>
         {`Unable to load ${label.toLowerCase()}s. `}
-        <Typography component="span" variant="caption" color="primary.main" fontWeight={700}
-          sx={{ cursor: 'pointer' }} onClick={onRetry}>
+        <Typography component="span" variant="caption"
+          sx={{ color: 'primary.main', fontWeight: 700, cursor: 'pointer' }} onClick={onRetry}>
           Retry
         </Typography>
       </>
@@ -63,7 +63,7 @@ export function LocationSelect({
       disabled={fieldDisabled}
       error={showRequiredError && !disabled && !isLoading}
       helperText={helperText}
-      SelectProps={{ displayEmpty: true }}
+      slotProps={{ select: { displayEmpty: true } }}
     >
       {items.map((item) => (
         <MenuItem key={item.id} value={item.id}>{item.name}</MenuItem>

@@ -15,7 +15,7 @@ import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS } from '../../types/paymen
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: '100%' }}>
-      <Typography variant="subtitle1" fontWeight={700} mb={1}>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>{title}</Typography>
       <Divider sx={{ mb: 2 }} />
       {children}
     </Paper>
@@ -25,8 +25,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Box sx={{ mb: 1.5 }}>
-      <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
-      <Typography variant="body2" fontWeight={500}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>{label}</Typography>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>{value}</Typography>
     </Box>
   )
 }
@@ -77,7 +77,7 @@ export function PaymentDetailsPage() {
         <Skeleton width={160} height={40} sx={{ mb: 2 }} />
         <Grid container spacing={2}>
           {Array.from({ length: 3 }).map((_, i) => (
-            <Grid item xs={12} md={6} key={i}><Skeleton variant="rectangular" height={160} sx={{ borderRadius: 2 }} /></Grid>
+            <Grid size={{ xs: 12, md: 6 }} key={i}><Skeleton variant="rectangular" height={160} sx={{ borderRadius: 2 }} /></Grid>
           ))}
         </Grid>
       </Box>
@@ -105,10 +105,10 @@ export function PaymentDetailsPage() {
           <IconButton onClick={() => navigate('/payments')}><ArrowBack /></IconButton>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" fontWeight={700}>{payment.paymentReference}</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>{payment.paymentReference}</Typography>
               <Chip label={PAYMENT_STATUS_LABELS[payment.paymentStatus]} size="small" color={statusColor(payment.paymentStatus)} />
             </Box>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               {PAYMENT_METHOD_LABELS[payment.paymentMethod]} • {formatCurrency(payment.amount)}
             </Typography>
           </Box>
@@ -121,7 +121,7 @@ export function PaymentDetailsPage() {
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Payment Overview">
             <Field label="Payment ID" value={payment.id} />
             <Field label="Payment Reference" value={payment.paymentReference} />
@@ -135,7 +135,7 @@ export function PaymentDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Gateway Information">
             {payment.gatewayOrderId || payment.gatewayPaymentId ? (
               <>
@@ -143,14 +143,14 @@ export function PaymentDetailsPage() {
                 {payment.gatewayPaymentId && <Field label="Gateway Payment ID" value={payment.gatewayPaymentId} />}
               </>
             ) : (
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 No gateway involved for this payment method.
               </Typography>
             )}
           </Section>
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Section title="Timeline">
             <Box sx={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
               <Field label="Created" value={formatDateTime(payment.createdAt)} />

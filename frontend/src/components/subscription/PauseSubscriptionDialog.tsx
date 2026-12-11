@@ -54,7 +54,7 @@ export function PauseSubscriptionDialog({ open, subscriptionId, onClose, onSaved
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Pause Subscription?</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Pause Subscription?</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
@@ -63,7 +63,7 @@ export function PauseSubscriptionDialog({ open, subscriptionId, onClose, onSaved
           </Alert>
           <TextField
             label="Resume On" type="date" required fullWidth size="small"
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
             error={!!errors.pauseEnd} helperText={errors.pauseEnd?.message}
             {...register('pauseEnd')}
           />

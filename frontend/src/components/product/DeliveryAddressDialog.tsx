@@ -89,7 +89,7 @@ export function DeliveryAddressDialog({ open, customerId, onClose, onChanged }: 
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Delivery Address</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Delivery Address</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
         {isError && <Alert severity="error">Couldn't load your addresses.</Alert>}
         {isLoading && <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}><CircularProgress size={28} /></Box>}
@@ -108,8 +108,8 @@ export function DeliveryAddressDialog({ open, customerId, onClose, onChanged }: 
                   sx={{ alignItems: 'flex-start', m: 0, width: '100%', minWidth: 0 }}
                   label={
                     <Box sx={{ ml: 0.5, minWidth: 0 }}>
-                      <Typography variant="body2" fontWeight={600}>{a.addressLine1}</Typography>
-                      <Typography variant="caption" color="text.secondary" display="block">
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{a.addressLine1}</Typography>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
                         {[a.addressLine2, a.city, a.state, a.pincode].filter(Boolean).join(', ')}
                       </Typography>
                       {a.latitude == null || a.longitude == null ? (

@@ -32,7 +32,7 @@ import type { Review } from '../../types/review.types'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: '100%' }}>
-      <Typography variant="subtitle1" fontWeight={700} mb={1}>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>{title}</Typography>
       <Divider sx={{ mb: 2 }} />
       {children}
     </Paper>
@@ -42,8 +42,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Box sx={{ mb: 1.5 }}>
-      <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
-      <Typography variant="body2" fontWeight={500}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>{label}</Typography>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>{value}</Typography>
     </Box>
   )
 }
@@ -196,7 +196,7 @@ export function OrderDetailsPage() {
         <Skeleton width={160} height={40} sx={{ mb: 2 }} />
         <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <Grid item xs={12} md={6} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
+            <Grid size={{ xs: 12, md: 6 }} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
           ))}
         </Grid>
       </Box>
@@ -225,16 +225,16 @@ export function OrderDetailsPage() {
           <IconButton onClick={() => navigate('/orders')}><ArrowBack /></IconButton>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" fontWeight={700}>{order.orderNumber}</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>{order.orderNumber}</Typography>
               <Chip label={ORDER_STATUS_LABELS[order.status]} size="small" color={statusColor(order.status)} />
             </Box>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               {ORDER_TYPE_LABELS[order.orderType]} • {formatCurrency(order.totalAmount)}
             </Typography>
           </Box>
         </Box>
         {(canManage || canCancel || Boolean(invoice) || Boolean(assignment) || (!canManage && (!hasPayableProgress || openOnlinePayment) && order.status !== 'CANCELLED')) && (
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }} useFlexGap>
             {/* Payment creation belongs to the order's own owner, same as Cancel below - not
                 shown to admin/staff viewers, who aren't the ones paying. */}
             {!canManage && (!hasPayableProgress || openOnlinePayment) && order.status !== 'CANCELLED' && (
@@ -294,7 +294,7 @@ export function OrderDetailsPage() {
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Order Overview">
             <Field label="Order Number" value={order.orderNumber} />
             <Field label="Type" value={ORDER_TYPE_LABELS[order.orderType]} />
@@ -304,7 +304,7 @@ export function OrderDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Customer">
             {customer ? (
               <>
@@ -328,7 +328,7 @@ export function OrderDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Items">
             <List disablePadding>
               {order.items.map((item) => (
@@ -337,13 +337,13 @@ export function OrderDetailsPage() {
                     primary={orderItemLabel(item)}
                     secondary={`${item.quantity}${item.milkType ? ' L' : ''} × ${formatCurrency(item.unitPrice)}`}
                   />
-                  <Typography variant="body2" fontWeight={600}>{formatCurrency(item.totalPrice)}</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{formatCurrency(item.totalPrice)}</Typography>
                 </ListItem>
               ))}
             </List>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 2, pt: 1, borderTop: '1px solid', borderColor: 'divider' }}>
-              <Typography variant="subtitle2" fontWeight={700}>Total</Typography>
-              <Typography variant="subtitle2" fontWeight={700}>{formatCurrency(order.totalAmount)}</Typography>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Total</Typography>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{formatCurrency(order.totalAmount)}</Typography>
             </Box>
 
             {/* Reviews are order-scoped, not per-item, since OrderItem only records a milkType
@@ -373,7 +373,7 @@ export function OrderDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Activity">
             <Field label="Created" value={formatDateTime(order.createdAt)} />
             {order.updatedAt && order.updatedAt !== order.createdAt && (
@@ -389,7 +389,7 @@ export function OrderDetailsPage() {
         </Grid>
 
         {canManage && (
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Section title="Delivery">
               <Field
                 label="Delivery Route"
@@ -419,18 +419,18 @@ export function OrderDetailsPage() {
                   <Field label="Assigned At" value={formatDateTime(assignment.assignedAt)} />
                 </>
               ) : (
-                <Typography variant="body2" color="text.secondary">No delivery assignment yet.</Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>No delivery assignment yet.</Typography>
               )}
             </Section>
           </Grid>
         )}
 
-        <Grid item xs={12} md={canManage ? 12 : 6}>
+        <Grid size={{ xs: 12, md: canManage ? 12 : 6 }}>
           <Section title="Payments">
             {paymentsLoading ? (
-              <Typography variant="body2" color="text.secondary">Loading…</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>Loading…</Typography>
             ) : payments.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">No payment attempts yet.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>No payment attempts yet.</Typography>
             ) : (
               <List disablePadding>
                 {payments.map((p) => (
@@ -444,7 +444,7 @@ export function OrderDetailsPage() {
                       secondary={`${PAYMENT_METHOD_LABELS[p.paymentMethod]} • ${formatDateTime(p.createdAt)}`}
                     />
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                      <Typography variant="body2" fontWeight={600}>{formatCurrency(p.amount)}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{formatCurrency(p.amount)}</Typography>
                       <Chip label={PAYMENT_STATUS_LABELS[p.paymentStatus]} size="small" color={statusColor(p.paymentStatus)} sx={{ fontSize: 11 }} />
                     </Box>
                   </ListItem>

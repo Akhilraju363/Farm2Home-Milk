@@ -74,7 +74,7 @@ export function PayNowDialog({ open, orderId, amount, resumeOnline = false, onCl
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>{resumeOnline ? 'Complete Payment' : 'Pay Now'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{resumeOnline ? 'Complete Payment' : 'Pay Now'}</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {error && <Alert severity="error">{error}</Alert>}
 
@@ -82,8 +82,8 @@ export function PayNowDialog({ open, orderId, amount, resumeOnline = false, onCl
           <PaymentResultView payment={result.payment} outcome={result.outcome} message={result.message} />
         ) : (
           <>
-            <Typography variant="body2" color="text.secondary">Amount to pay</Typography>
-            <Typography variant="h5" fontWeight={700} mt={-1.5}>{formatCurrency(amount)}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>Amount to pay</Typography>
+            <Typography variant="h5" sx={{ fontWeight: 700, mt: -1.5 }}>{formatCurrency(amount)}</Typography>
             <PaymentMethodSelector value={method} onChange={setMethod} methods={methods} disabled={submitting} />
           </>
         )}

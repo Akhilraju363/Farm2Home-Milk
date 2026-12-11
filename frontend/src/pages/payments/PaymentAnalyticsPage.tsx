@@ -14,7 +14,7 @@ import type { Granularity } from '../../types/payment.types'
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 2.5 }}>
-      <Typography variant="subtitle1" fontWeight={600} mb={2}>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 2 }}>{title}</Typography>
       {children}
     </Card>
   )
@@ -63,20 +63,20 @@ export function PaymentAnalyticsPage() {
         <TextField
           size="small" label="From" type="date" value={dateFrom}
           onChange={(e) => setDateFrom(e.target.value)}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <TextField
           size="small" label="To" type="date" value={dateTo}
           onChange={(e) => setDateTo(e.target.value)}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} lg={6}>
+        <Grid size={{ xs: 12, lg: 6 }}>
           <ChartCard title="Revenue Trend (SUCCESS payments)">
             {!revenueLoading && revenueChart.length === 0 ? (
-              <Typography variant="body2" color="text.secondary" sx={{ py: 6, textAlign: 'center' }}>No revenue in this range.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary', py: 6, textAlign: 'center' }}>No revenue in this range.</Typography>
             ) : (
               <ResponsiveContainer width="100%" height={280}>
                 <LineChart data={revenueChart}>
@@ -91,10 +91,10 @@ export function PaymentAnalyticsPage() {
           </ChartCard>
         </Grid>
 
-        <Grid item xs={12} lg={6}>
+        <Grid size={{ xs: 12, lg: 6 }}>
           <ChartCard title="Payment Trend (all statuses)">
             {!analyticsLoading && analyticsChart.length === 0 ? (
-              <Typography variant="body2" color="text.secondary" sx={{ py: 6, textAlign: 'center' }}>No payments in this range.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary', py: 6, textAlign: 'center' }}>No payments in this range.</Typography>
             ) : (
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={analyticsChart}>

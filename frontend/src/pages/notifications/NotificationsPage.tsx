@@ -1,6 +1,6 @@
 import { Box, Paper, Typography, List, ListItemButton, ListItemAvatar, Avatar, ListItemText, Chip, CircularProgress, Button } from '@mui/material'
 import {
-  ShoppingCart, LocalShipping, CheckCircle, AccessTime, Payment, ErrorOutline,
+  ShoppingCart, LocalShipping, CheckCircle, AccessTime, Payment, ErrorOutlined,
   Autorenew, PauseCircle, PlayCircle, Cancel, PersonAdd, Notifications as NotificationsIcon,
   DoneAll,
 } from '@mui/icons-material'
@@ -19,7 +19,7 @@ const EVENT_META: Record<string, { icon: ReactElement; label: string; color: str
   DELIVERY_COMPLETED: { icon: <CheckCircle />, label: 'Delivered', color: 'success.main' },
   DELIVERY_DELAYED: { icon: <AccessTime />, label: 'Delivery Delayed', color: 'warning.main' },
   PAYMENT_SUCCESS: { icon: <Payment />, label: 'Payment Successful', color: 'success.main' },
-  PAYMENT_FAILED: { icon: <ErrorOutline />, label: 'Payment Failed', color: 'error.main' },
+  PAYMENT_FAILED: { icon: <ErrorOutlined />, label: 'Payment Failed', color: 'error.main' },
   SUBSCRIPTION_CREATED: { icon: <Autorenew />, label: 'Subscription Started', color: 'success.main' },
   SUBSCRIPTION_PAUSED: { icon: <PauseCircle />, label: 'Subscription Paused', color: 'warning.main' },
   SUBSCRIPTION_RESUMED: { icon: <PlayCircle />, label: 'Subscription Resumed', color: 'success.main' },
@@ -122,8 +122,8 @@ export function NotificationsPage() {
       ) : isError ? (
         <Paper sx={stateCardSx}>
           <Box>
-            <ErrorOutline sx={{ fontSize: 40, color: 'text.disabled', mb: 1.5 }} />
-            <Typography variant="body1" color="text.secondary">We couldn’t load notifications.</Typography>
+            <ErrorOutlined sx={{ fontSize: 40, color: 'text.disabled', mb: 1.5 }} />
+            <Typography variant="body1" sx={{ color: 'text.secondary' }}>We couldn’t load notifications.</Typography>
             <Button variant="outlined" size="small" onClick={() => refetch()} sx={{ mt: 2 }}>Retry</Button>
           </Box>
         </Paper>
@@ -131,13 +131,13 @@ export function NotificationsPage() {
         <Paper sx={stateCardSx}>
           <Box>
             <NotificationsIcon sx={{ fontSize: 40, color: 'text.disabled', mb: 1.5 }} />
-            <Typography variant="body1" color="text.secondary">Nothing here yet</Typography>
+            <Typography variant="body1" sx={{ color: 'text.secondary' }}>Nothing here yet</Typography>
           </Box>
         </Paper>
       ) : (
         groups.map(([label, groupItems]) => (
           <Box key={label} sx={{ mb: 3 }}>
-            <Typography variant="subtitle2" fontWeight={700} color="text.secondary" sx={{ mb: 1, px: 0.5 }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.secondary', mb: 1, px: 0.5 }}>
               {label}
             </Typography>
             <Paper variant="outlined">
@@ -160,7 +160,7 @@ export function NotificationsPage() {
                       <ListItemText
                         primary={
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Typography component="span" fontWeight={item.read ? 400 : 700}>
+                            <Typography component="span" sx={{ fontWeight: item.read ? 400 : 700 }}>
                               {item.subject || meta.label}
                             </Typography>
                             {item.priority === 'HIGH' && (
@@ -175,12 +175,12 @@ export function NotificationsPage() {
                           <>
                             {admin && `To: ${item.recipient} • `}
                             {item.message}
-                            <Typography component="span" variant="caption" color="text.disabled" sx={{ display: 'block', mt: 0.25 }}>
+                            <Typography component="span" variant="caption" sx={{ color: 'text.disabled', display: 'block', mt: 0.25 }}>
                               {dayjs(item.createdAt).format('hh:mm A')}
                             </Typography>
                           </>
                         }
-                        secondaryTypographyProps={{ component: 'div' }}
+                        slotProps={{ secondary: { component: 'div' } }}
                       />
                     </ListItemButton>
                   )

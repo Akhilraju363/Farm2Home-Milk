@@ -3,7 +3,7 @@ import {
 } from '@mui/material'
 import {
   ArrowBack, Edit, PauseCircle, PlayCircle, Cancel as CancelIcon, ShoppingCart,
-  AddCircleOutline, EditCalendar, Person,
+  AddCircleOutlined, EditCalendar, Person,
 } from '@mui/icons-material'
 import { useState } from 'react'
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom'
@@ -23,7 +23,7 @@ function Section({ title, action, children }: { title: string; action?: React.Re
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: '100%' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
-        <Typography variant="subtitle1" fontWeight={700}>{title}</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{title}</Typography>
         {action}
       </Box>
       <Divider sx={{ mb: 2 }} />
@@ -35,8 +35,8 @@ function Section({ title, action, children }: { title: string; action?: React.Re
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Box sx={{ mb: 1.5 }}>
-      <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
-      <Typography variant="body2" fontWeight={500}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>{label}</Typography>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>{value}</Typography>
     </Box>
   )
 }
@@ -99,7 +99,7 @@ export function SubscriptionDetailsPage() {
         <Skeleton width={160} height={40} sx={{ mb: 2 }} />
         <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <Grid item xs={12} md={6} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
+            <Grid size={{ xs: 12, md: 6 }} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
           ))}
         </Grid>
       </Box>
@@ -127,10 +127,10 @@ export function SubscriptionDetailsPage() {
           <IconButton onClick={() => navigate('/subscriptions')}><ArrowBack /></IconButton>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" fontWeight={700}>{MILK_TYPE_LABELS[subscription.milkType]} Subscription</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>{MILK_TYPE_LABELS[subscription.milkType]} Subscription</Typography>
               <Chip label={SUBSCRIPTION_STATUS_LABELS[subscription.status]} size="small" color={statusColor(subscription.status)} />
             </Box>
-            <Typography variant="body2" color="text.secondary">{subscription.quantity} L • {SCHEDULE_TYPE_LABELS[subscription.scheduleType]}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>{subscription.quantity} L • {SCHEDULE_TYPE_LABELS[subscription.scheduleType]}</Typography>
           </Box>
         </Box>
         {canEdit && (
@@ -148,7 +148,7 @@ export function SubscriptionDetailsPage() {
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Subscription Overview">
             <Field label="Milk Type" value={MILK_TYPE_LABELS[subscription.milkType]} />
             <Field label="Quantity" value={`${subscription.quantity} L`} />
@@ -156,7 +156,7 @@ export function SubscriptionDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Customer">
             {customer ? (
               <>
@@ -180,7 +180,7 @@ export function SubscriptionDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Delivery Schedule">
             <Field label="Frequency" value={SCHEDULE_TYPE_LABELS[subscription.scheduleType]} />
             {subscription.scheduleType === 'WEEKLY' && (
@@ -194,13 +194,13 @@ export function SubscriptionDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Activity">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
-              <AddCircleOutline fontSize="small" color="action" sx={{ mt: 0.25 }} />
+              <AddCircleOutlined fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Subscription created</Typography>
-                <Typography variant="caption" color="text.secondary">{formatDateTime(subscription.createdAt)}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(subscription.createdAt)}</Typography>
               </Box>
             </Box>
             {subscription.pauseStart && (
@@ -208,7 +208,7 @@ export function SubscriptionDetailsPage() {
                 <PauseCircle fontSize="small" color="action" sx={{ mt: 0.25 }} />
                 <Box>
                   <Typography variant="body2">Paused</Typography>
-                  <Typography variant="caption" color="text.secondary">Since {formatDate(subscription.pauseStart)}</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>Since {formatDate(subscription.pauseStart)}</Typography>
                 </Box>
               </Box>
             )}
@@ -217,19 +217,19 @@ export function SubscriptionDetailsPage() {
                 <EditCalendar fontSize="small" color="action" sx={{ mt: 0.25 }} />
                 <Box>
                   <Typography variant="body2">Last updated</Typography>
-                  <Typography variant="caption" color="text.secondary">{formatDateTime(subscription.updatedAt)}</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(subscription.updatedAt)}</Typography>
                 </Box>
               </Box>
             )}
           </Section>
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Section title="Orders">
             {ordersLoading ? (
               <Skeleton variant="rectangular" height={80} sx={{ borderRadius: 1 }} />
             ) : orders.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">No orders found.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>No orders found.</Typography>
             ) : (
               <List disablePadding>
                 {orders.map((o) => (

@@ -7,7 +7,7 @@ import { GRIEVANCE_OFFICER } from '../../constants/legal'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h6" fontWeight={700} gutterBottom>{title}</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>{title}</Typography>
       {children}
     </Box>
   )
@@ -30,7 +30,7 @@ export function RefundPolicyPage() {
       </LegalReviewNote>
 
       <Section title="1. Order cancellation">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           You can cancel an order yourself at any point before it is marked Delivered. Once an
           order is Delivered, it can no longer be cancelled through the app.
         </Typography>
@@ -46,7 +46,7 @@ export function RefundPolicyPage() {
       </Section>
 
       <Section title="2. Refunds for a cancelled or unavailable order">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           Cancelling an order does not automatically refund a payment already made for it. If you
           already paid for an order that is then cancelled (by you, or because a product became
           unavailable), our team issues the refund separately after reviewing the order.
@@ -96,12 +96,12 @@ export function RefundPolicyPage() {
       </Section>
 
       <Section title="4. Subscription cancellation">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           You can cancel an active or paused subscription at any time from your account. Cancelling
           a subscription stops future deliveries under that subscription; it does not by itself
           refund any amount already paid for deliveries already made or already in progress.
         </Typography>
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           You can also pause a subscription until a date you choose, and resume it immediately
           whenever you like, without cancelling it.
         </Typography>
@@ -124,7 +124,7 @@ export function RefundPolicyPage() {
       </Section>
 
       <Section title="6. How to request a refund or raise a delivery issue">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           Cancel an order or subscription directly in the app. For anything else related to a
           refund, a damaged/incorrect delivery, or a payment dispute, contact our Grievance
           Officer:
@@ -134,7 +134,7 @@ export function RefundPolicyPage() {
         <Typography variant="body2" sx={{ mb: 1.5 }}>Phone: {GRIEVANCE_OFFICER.phone}</Typography>
         <Typography variant="body2">
           You can also submit a{' '}
-          <Typography component={RouterLink} to="/data-rights-request" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/data-rights-request" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Data Rights / Grievance request
           </Typography>{' '}
           through the app.
