@@ -2,7 +2,7 @@ import {
   Box, TextField, MenuItem, InputAdornment, IconButton, Grid, Paper, Typography, Button,
   Pagination, Alert, CircularProgress, Chip,
 } from '@mui/material'
-import { Search, Close, Storefront, CheckCircle, LocationOn, HelpOutline } from '@mui/icons-material'
+import { Search, Close, Storefront, CheckCircle, LocationOn, HelpOutlined } from '@mui/icons-material'
 import { useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../../components/common/PageHeader'
@@ -144,7 +144,7 @@ export function ShopPage() {
                 </Box>
               ) : (
                 <Chip
-                  size="small" variant="outlined" icon={<HelpOutline sx={{ fontSize: 14 }} />}
+                  size="small" variant="outlined" icon={<HelpOutlined sx={{ fontSize: 14 }} />}
                   label={availability?.message ?? 'Delivery availability unknown'} sx={{ mt: 0.5 }}
                 />
               )

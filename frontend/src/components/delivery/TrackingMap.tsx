@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { GoogleMap, InfoWindow, Marker, useJsApiLoader } from '@react-google-maps/api'
 import { Box, Typography } from '@mui/material'
-import { LocationOff, ErrorOutline } from '@mui/icons-material'
+import { LocationOff, ErrorOutlined } from '@mui/icons-material'
 import { GOOGLE_MAPS_API_KEY, isGoogleMapsConfigured } from '../../utils/googleMapsConfig'
 
 interface MapPoint {
@@ -54,7 +54,7 @@ export function TrackingMap({ points, height = 320 }: Props) {
   }
 
   if (loadError || authFailed) {
-    return <MapMessage height={height} icon={<ErrorOutline sx={{ fontSize: 40 }} />} message="Unable to load Google Maps. Please try again later." />
+    return <MapMessage height={height} icon={<ErrorOutlined sx={{ fontSize: 40 }} />} message="Unable to load Google Maps. Please try again later." />
   }
 
   if (!isLoaded) {

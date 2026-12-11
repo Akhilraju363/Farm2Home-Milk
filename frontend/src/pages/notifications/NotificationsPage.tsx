@@ -1,6 +1,6 @@
 import { Box, Paper, Typography, List, ListItemButton, ListItemAvatar, Avatar, ListItemText, Chip, CircularProgress, Button } from '@mui/material'
 import {
-  ShoppingCart, LocalShipping, CheckCircle, AccessTime, Payment, ErrorOutline,
+  ShoppingCart, LocalShipping, CheckCircle, AccessTime, Payment, ErrorOutlined,
   Autorenew, PauseCircle, PlayCircle, Cancel, PersonAdd, Notifications as NotificationsIcon,
   DoneAll,
 } from '@mui/icons-material'
@@ -19,7 +19,7 @@ const EVENT_META: Record<string, { icon: ReactElement; label: string; color: str
   DELIVERY_COMPLETED: { icon: <CheckCircle />, label: 'Delivered', color: 'success.main' },
   DELIVERY_DELAYED: { icon: <AccessTime />, label: 'Delivery Delayed', color: 'warning.main' },
   PAYMENT_SUCCESS: { icon: <Payment />, label: 'Payment Successful', color: 'success.main' },
-  PAYMENT_FAILED: { icon: <ErrorOutline />, label: 'Payment Failed', color: 'error.main' },
+  PAYMENT_FAILED: { icon: <ErrorOutlined />, label: 'Payment Failed', color: 'error.main' },
   SUBSCRIPTION_CREATED: { icon: <Autorenew />, label: 'Subscription Started', color: 'success.main' },
   SUBSCRIPTION_PAUSED: { icon: <PauseCircle />, label: 'Subscription Paused', color: 'warning.main' },
   SUBSCRIPTION_RESUMED: { icon: <PlayCircle />, label: 'Subscription Resumed', color: 'success.main' },
@@ -122,7 +122,7 @@ export function NotificationsPage() {
       ) : isError ? (
         <Paper sx={stateCardSx}>
           <Box>
-            <ErrorOutline sx={{ fontSize: 40, color: 'text.disabled', mb: 1.5 }} />
+            <ErrorOutlined sx={{ fontSize: 40, color: 'text.disabled', mb: 1.5 }} />
             <Typography variant="body1" color="text.secondary">We couldn’t load notifications.</Typography>
             <Button variant="outlined" size="small" onClick={() => refetch()} sx={{ mt: 2 }}>Retry</Button>
           </Box>

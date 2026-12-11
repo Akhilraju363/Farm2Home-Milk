@@ -2,7 +2,7 @@ import {
   Box, Paper, Typography, Chip, Button, Grid, Skeleton, Avatar, Divider, IconButton, Alert,
   Rating, LinearProgress, List, ListItem, ListItemText,
 } from '@mui/material'
-import { ArrowBack, Edit, Storefront, AddCircleOutline, EditCalendar, Delete } from '@mui/icons-material'
+import { ArrowBack, Edit, Storefront, AddCircleOutlined, EditCalendar, Delete } from '@mui/icons-material'
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
@@ -201,7 +201,7 @@ export function ProductDetailsPage() {
         <Grid item xs={12} md={6}>
           <Section title="Activity">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
-              <AddCircleOutline fontSize="small" color="action" sx={{ mt: 0.25 }} />
+              <AddCircleOutlined fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Product created</Typography>
                 <Typography variant="caption" color="text.secondary">{formatDateTime(product.createdAt)}</Typography>

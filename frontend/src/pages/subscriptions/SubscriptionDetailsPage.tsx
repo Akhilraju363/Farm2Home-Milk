@@ -3,7 +3,7 @@ import {
 } from '@mui/material'
 import {
   ArrowBack, Edit, PauseCircle, PlayCircle, Cancel as CancelIcon, ShoppingCart,
-  AddCircleOutline, EditCalendar, Person,
+  AddCircleOutlined, EditCalendar, Person,
 } from '@mui/icons-material'
 import { useState } from 'react'
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom'
@@ -197,7 +197,7 @@ export function SubscriptionDetailsPage() {
         <Grid item xs={12} md={6}>
           <Section title="Activity">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
-              <AddCircleOutline fontSize="small" color="action" sx={{ mt: 0.25 }} />
+              <AddCircleOutlined fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Subscription created</Typography>
                 <Typography variant="caption" color="text.secondary">{formatDateTime(subscription.createdAt)}</Typography>

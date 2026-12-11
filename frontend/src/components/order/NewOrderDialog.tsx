@@ -2,7 +2,7 @@ import {
   Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, MenuItem, Box,
   CircularProgress, Alert, IconButton, Typography, Divider,
 } from '@mui/material'
-import { Close, Add, DeleteOutline } from '@mui/icons-material'
+import { Close, Add, DeleteOutlined } from '@mui/icons-material'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -155,7 +155,7 @@ export function NewOrderDialog({ open, canSelectCustomer, onClose, onSaved }: Pr
                   size="small" onClick={() => removeItem(index)} disabled={items.length === 1}
                   sx={{ mt: 0.5 }}
                 >
-                  <DeleteOutline fontSize="small" />
+                  <DeleteOutlined fontSize="small" />
                 </IconButton>
               </Box>
             ))}

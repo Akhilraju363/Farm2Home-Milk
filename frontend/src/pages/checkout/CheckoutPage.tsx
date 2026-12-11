@@ -2,7 +2,7 @@ import {
   Box, Paper, Typography, Button, Divider, List, ListItem, ListItemText, Alert,
   CircularProgress, Skeleton, Chip, TextField, Dialog, DialogTitle, DialogContent, DialogActions,
 } from '@mui/material'
-import { LocationOn, CheckCircle, HelpOutline, ArrowBack } from '@mui/icons-material'
+import { LocationOn, CheckCircle, HelpOutlined, ArrowBack } from '@mui/icons-material'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -200,7 +200,7 @@ export function CheckoutPage() {
                       </Box>
                     ) : (
                       <Chip
-                        size="small" variant="outlined" icon={<HelpOutline sx={{ fontSize: 14 }} />}
+                        size="small" variant="outlined" icon={<HelpOutlined sx={{ fontSize: 14 }} />}
                         label={availability?.message ?? 'Delivery availability unknown'} sx={{ mt: 0.5 }}
                       />
                     )

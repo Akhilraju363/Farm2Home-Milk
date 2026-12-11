@@ -3,7 +3,7 @@ import {
   CircularProgress, Skeleton, Chip,
 } from '@mui/material'
 import {
-  Add, Remove, DeleteOutline, ShoppingCartOutlined, ArrowForward, Storefront,
+  Add, Remove, DeleteOutlined, ShoppingCartOutlined, ArrowForward, Storefront,
 } from '@mui/icons-material'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -136,7 +136,7 @@ export function CartPage() {
                     </Typography>
 
                     <IconButton size="small" onClick={() => removeMutation.mutate(item.id)} disabled={removeMutation.isPending} aria-label={`Remove ${item.productName ?? 'item'}`}>
-                      <DeleteOutline fontSize="small" />
+                      <DeleteOutlined fontSize="small" />
                     </IconButton>
                   </ListItem>
                 ))}

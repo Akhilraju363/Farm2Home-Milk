@@ -4,7 +4,7 @@ import {
 } from '@mui/material'
 import { DataGrid, type GridColDef } from '@mui/x-data-grid'
 import {
-  Search, Refresh, Add, Close, LocalShipping, CheckCircleOutline, SmartToy, Person,
+  Search, Refresh, Add, Close, LocalShipping, CheckCircleOutlined, SmartToy, Person,
   HourglassEmpty,
 } from '@mui/icons-material'
 import { useMemo, useState } from 'react'
@@ -166,7 +166,7 @@ export function DeliveryDashboardPage() {
 
       <Grid container spacing={2} sx={{ mb: 3 }}>
         <Grid item xs={6} sm={3}>
-          <KpiCard label="Delivered Today" value={summaryData?.data.data.completedDeliveriesToday ?? '—'} icon={<CheckCircleOutline />} />
+          <KpiCard label="Delivered Today" value={summaryData?.data.data.completedDeliveriesToday ?? '—'} icon={<CheckCircleOutlined />} />
         </Grid>
         <Grid item xs={6} sm={3}>
           <KpiCard label="Assigned" value={assignedCountData?.data.data.totalElements ?? '—'} icon={<LocalShipping />} />

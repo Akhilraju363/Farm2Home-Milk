@@ -4,7 +4,7 @@ import {
 } from '@mui/material'
 import {
   ArrowBack, Edit, PhotoCamera, Add, MoreVert, Star, StarBorder, Subscriptions as SubscriptionsIcon,
-  ShoppingCart, LocationOn, AddCircleOutline, EditCalendar,
+  ShoppingCart, LocationOn, AddCircleOutlined, EditCalendar,
 } from '@mui/icons-material'
 import { useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
@@ -343,7 +343,7 @@ export function CustomerDetailsPage() {
         <Grid item xs={12} md={6}>
           <Section title="Activity">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
-              <AddCircleOutline fontSize="small" color="action" sx={{ mt: 0.25 }} />
+              <AddCircleOutlined fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Account created</Typography>
                 <Typography variant="caption" color="text.secondary">{formatDateTime(customer.createdAt)}</Typography>
