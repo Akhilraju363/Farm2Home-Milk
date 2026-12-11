@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
 import {
   Box, Paper, TextField, Button, Typography, IconButton,
   InputAdornment, CircularProgress, Alert, LinearProgress,
@@ -52,7 +52,7 @@ const DELIVERY_SLOTS = [
 ] as const
 
 interface PanelBadge {
-  icon?: JSX.Element
+  icon?: ReactElement
   title: string
   caption: string
 }
