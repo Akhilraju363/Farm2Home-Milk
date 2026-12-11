@@ -10,7 +10,9 @@ type Handlers = {
 /** Installs a fake window.Razorpay and returns a handle to drive the Checkout it opens. */
 function installFakeRazorpay() {
   const handle: Handlers = { options: {} }
-  const Fake = vi.fn().mockImplementation((options: Record<string, any>) => {
+  // A `function`, not an arrow: the code calls `new Razorpay(...)`, and since Vitest 4 a
+  // vi.fn() invoked with `new` constructs its implementation, which an arrow function can't be.
+  const Fake = vi.fn().mockImplementation(function (options: Record<string, any>) {
     handle.options = options
     return {
       open: vi.fn(),
