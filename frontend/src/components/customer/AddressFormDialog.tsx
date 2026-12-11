@@ -76,7 +76,7 @@ export function AddressFormDialog({ open, customerId, address, onClose, onSaved 
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Address' : 'Add Address'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Address' : 'Add Address'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}

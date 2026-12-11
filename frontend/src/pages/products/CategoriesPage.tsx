@@ -75,7 +75,7 @@ export function CategoriesPage() {
     { field: 'name', headerName: 'Name', flex: 1, minWidth: 160 },
     {
       field: 'description', headerName: 'Description', flex: 1.5, minWidth: 200,
-      renderCell: ({ value }) => value || <Typography variant="body2" color="text.disabled">—</Typography>,
+      renderCell: ({ value }) => value || <Typography variant="body2" sx={{ color: 'text.disabled' }}>—</Typography>,
     },
     {
       field: 'active', headerName: 'Status', width: 120,
@@ -99,7 +99,7 @@ export function CategoriesPage() {
     <Box>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
         <IconButton onClick={() => navigate('/products')} size="small"><ArrowBack /></IconButton>
-        <Typography variant="body2" color="text.secondary">Back to Products</Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Back to Products</Typography>
       </Box>
 
       <PageHeader
@@ -117,7 +117,7 @@ export function CategoriesPage() {
       {!isLoading && categories.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <CategoryIcon sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>No categories have been added yet.</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>No categories have been added yet.</Typography>
           {canWrite && <Button variant="contained" startIcon={<Add />} onClick={openAdd} sx={{ mt: 1 }}>Add Category</Button>}
         </Paper>
       ) : (

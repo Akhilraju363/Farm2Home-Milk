@@ -201,7 +201,7 @@ export function EditAddressDialog({ open, customerId, address, onClose, onSaved 
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : closeForm} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Edit Delivery Address</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Edit Delivery Address</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {/* One consistent vertical rhythm (gap: 2 = 16px) for every row in the form - each row
             below is a single flex/grid item and none of them carry their own ad hoc margin, so
@@ -295,7 +295,7 @@ export function EditAddressDialog({ open, customerId, address, onClose, onSaved 
                 >
                   {locating ? 'Locating…' : 'Use my current location'}
                 </Button>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   {hasCoordinates
                     ? 'Current saved location: Location set. Re-capture it if you changed the address above.'
                     : 'Location not set for this address.'}
@@ -306,7 +306,7 @@ export function EditAddressDialog({ open, customerId, address, onClose, onSaved 
             {!coords && !hasCoordinates && (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 <LocationOff sx={{ fontSize: 14 }} color="disabled" />
-                <Typography variant="caption" color="text.secondary">Location not set</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>Location not set</Typography>
               </Box>
             )}
           </Box>
@@ -327,7 +327,7 @@ export function EditAddressDialog({ open, customerId, address, onClose, onSaved 
               label="Make this my default address"
             />
             {address?.defaultAddress && (
-              <Typography variant="caption" color="text.secondary" sx={{ pl: 4.5 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', pl: 4.5 }}>
                 This is already your default address.
               </Typography>
             )}

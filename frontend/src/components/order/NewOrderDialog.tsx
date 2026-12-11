@@ -106,7 +106,7 @@ export function NewOrderDialog({ open, canSelectCustomer, onClose, onSaved }: Pr
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle fontWeight={700}>New Order</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>New Order</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
@@ -117,7 +117,7 @@ export function NewOrderDialog({ open, canSelectCustomer, onClose, onSaved }: Pr
 
           <TextField
             label="Order Date" type="date" required fullWidth size="small"
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
             error={!!errors.orderDate} helperText={errors.orderDate?.message ?? "Today's order is checked against today's milk production capacity"}
             {...register('orderDate')}
           />
@@ -132,7 +132,7 @@ export function NewOrderDialog({ open, canSelectCustomer, onClose, onSaved }: Pr
 
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
-              <Typography variant="subtitle2" fontWeight={700}>Items</Typography>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Items</Typography>
               <Button size="small" startIcon={<Add />} onClick={addItem}>Add Item</Button>
             </Box>
 
@@ -147,7 +147,7 @@ export function NewOrderDialog({ open, canSelectCustomer, onClose, onSaved }: Pr
                 </TextField>
                 <TextField
                   label="Quantity (L)" type="number" required size="small" sx={{ width: 130 }}
-                  inputProps={{ step: '0.5', min: 0.5, max: 10 }}
+                  slotProps={{ htmlInput: { step: '0.5', min: 0.5, max: 10 } }}
                   value={row.quantity}
                   onChange={(e) => updateItem(index, { quantity: e.target.value })}
                 />
@@ -159,7 +159,7 @@ export function NewOrderDialog({ open, canSelectCustomer, onClose, onSaved }: Pr
                 </IconButton>
               </Box>
             ))}
-            {itemsError && <Typography variant="caption" color="error" display="block">{itemsError}</Typography>}
+            {itemsError && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{itemsError}</Typography>}
           </Box>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>

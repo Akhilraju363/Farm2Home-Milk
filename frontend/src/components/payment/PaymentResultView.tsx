@@ -38,7 +38,7 @@ export function PaymentResultView({ payment, outcome, message }: Props) {
       ) : (
         <CircularProgress size={40} sx={{ mb: 1 }} />
       )}
-      <Typography variant="h6" fontWeight={700}>
+      <Typography variant="h6" sx={{ fontWeight: 700 }}>
         {isCashPending ? 'Cash on Delivery Selected' : HEADLINES[resolved]}
       </Typography>
       <Chip label={PAYMENT_STATUS_LABELS[payment.paymentStatus]} color={statusColor(payment.paymentStatus)} size="small" sx={{ mt: 1, mb: 2 }} />
@@ -62,12 +62,12 @@ export function PaymentResultView({ payment, outcome, message }: Props) {
 
       <Divider sx={{ my: 1.5 }} />
       <Box sx={{ textAlign: 'left' }}>
-        <Typography variant="caption" color="text.secondary" display="block">Reference</Typography>
-        <Typography variant="body2" fontWeight={600} mb={1}>{payment.paymentReference}</Typography>
-        <Typography variant="caption" color="text.secondary" display="block">Amount</Typography>
-        <Typography variant="body2" fontWeight={600} mb={1}>{formatCurrency(payment.amount)}</Typography>
-        <Typography variant="caption" color="text.secondary" display="block">Method</Typography>
-        <Typography variant="body2" fontWeight={600}>{PAYMENT_METHOD_LABELS[payment.paymentMethod]}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Reference</Typography>
+        <Typography variant="body2" sx={{ fontWeight: 600, mb: 1 }}>{payment.paymentReference}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Amount</Typography>
+        <Typography variant="body2" sx={{ fontWeight: 600, mb: 1 }}>{formatCurrency(payment.amount)}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Method</Typography>
+        <Typography variant="body2" sx={{ fontWeight: 600 }}>{PAYMENT_METHOD_LABELS[payment.paymentMethod]}</Typography>
       </Box>
       {isCashPending && (
         <Alert severity="info" sx={{ mt: 2, textAlign: 'left' }}>

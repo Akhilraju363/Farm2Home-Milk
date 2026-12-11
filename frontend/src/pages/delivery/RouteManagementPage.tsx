@@ -135,14 +135,14 @@ export function RouteManagementPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 280, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <TextField
           select size="small" label="Status" value={statusFilter}
@@ -157,13 +157,13 @@ export function RouteManagementPage() {
 
       {isError ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
-          <Typography variant="h6" fontWeight={700} gutterBottom>Couldn't load routes.</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>Couldn't load routes.</Typography>
           <Button variant="outlined" onClick={() => refetch()} sx={{ mt: 1 }}>Retry</Button>
         </Paper>
       ) : !isLoading && routes.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <AltRoute sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {debouncedSearch || statusFilter ? 'No routes match your search.' : 'No delivery routes have been created yet.'}
           </Typography>
           {canWrite && !debouncedSearch && !statusFilter && (

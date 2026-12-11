@@ -26,16 +26,16 @@ export function RefundDialog({ open, payment, loading, serverError, onClose, onC
 
   return (
     <Dialog open={open} onClose={loading ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Refund Payment?</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Refund Payment?</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {serverError && <Alert severity="error">{serverError}</Alert>}
         <Box>
-          <Typography variant="caption" color="text.secondary" display="block">Payment Reference</Typography>
-          <Typography variant="body2" fontWeight={600} mb={1.5}>{payment.paymentReference}</Typography>
-          <Typography variant="caption" color="text.secondary" display="block">Amount</Typography>
-          <Typography variant="body2" fontWeight={600} mb={1.5}>{formatCurrency(payment.amount)}</Typography>
-          <Typography variant="caption" color="text.secondary" display="block">Payment Method</Typography>
-          <Typography variant="body2" fontWeight={600}>{PAYMENT_METHOD_LABELS[payment.paymentMethod]}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Payment Reference</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600, mb: 1.5 }}>{payment.paymentReference}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Amount</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600, mb: 1.5 }}>{formatCurrency(payment.amount)}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Payment Method</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>{PAYMENT_METHOD_LABELS[payment.paymentMethod]}</Typography>
         </Box>
         <Alert severity="warning">
           This action will refund the full payment amount. {METHOD_MECHANICS[payment.paymentMethod]}

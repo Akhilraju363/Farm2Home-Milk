@@ -45,7 +45,7 @@ export function ConsentBanner() {
           Farm2Home does not currently use any analytics, advertising, or marketing trackers - the
           essential cookies/local storage we use are only what's needed to keep you signed in. If
           we ever add optional analytics, this choice is what decides whether they run. See our{' '}
-          <Typography component={RouterLink} to="/privacy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/privacy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Privacy Notice
           </Typography>.
         </Typography>

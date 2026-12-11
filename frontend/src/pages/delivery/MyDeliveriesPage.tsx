@@ -38,16 +38,16 @@ function DeliveryCard({ assignment, onAct, onDelay }: {
     <Card variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
         <Box sx={{ cursor: 'pointer' }} onClick={() => navigate(`/delivery/${assignment.id}`)}>
-          <Typography variant="subtitle2" fontWeight={700} sx={{ fontFamily: 'monospace' }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, fontFamily: 'monospace' }}>
             Order {assignment.orderId.slice(0, 8)}…
           </Typography>
-          <Typography variant="caption" color="text.secondary">Route {assignment.routeCode} • {formatDateTime(assignment.assignedAt)}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>Route {assignment.routeCode} • {formatDateTime(assignment.assignedAt)}</Typography>
         </Box>
         <Chip label={ASSIGNMENT_STATUS_LABELS[assignment.status]} size="small" color={statusColor(assignment.status)} />
       </Box>
 
       {(action || canFail) && (
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 1.5 }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mt: 1.5 }}>
           {action && (
             <Button size="small" variant="contained" startIcon={action.icon} onClick={() => onAct(assignment, action.next)}>
               {action.label}
@@ -112,8 +112,8 @@ export function MyDeliveriesPage() {
 
   return (
     <Box>
-      <Typography variant="h5" fontWeight={700} mb={0.5}>My Deliveries</Typography>
-      <Typography variant="body2" color="text.secondary" mb={3}>Deliveries assigned to you.</Typography>
+      <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>My Deliveries</Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>Deliveries assigned to you.</Typography>
 
       <Tabs value={tab} onChange={(_e, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ mb: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
         {TABS.map((t) => <Tab key={t.value} value={t.value} label={t.label} />)}
@@ -130,7 +130,7 @@ export function MyDeliveriesPage() {
       ) : assignments.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 5, textAlign: 'center', borderRadius: 2 }}>
           <LocalShipping sx={{ fontSize: 40, color: 'text.disabled', mb: 1 }} />
-          <Typography variant="body1" fontWeight={600}>No deliveries here.</Typography>
+          <Typography variant="body1" sx={{ fontWeight: 600 }}>No deliveries here.</Typography>
         </Paper>
       ) : (
         <Stack spacing={1.5}>

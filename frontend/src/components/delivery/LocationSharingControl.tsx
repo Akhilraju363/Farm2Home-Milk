@@ -37,12 +37,12 @@ export function LocationSharingControl({ assignmentId }: { assignmentId: string 
         )}
       </Box>
       {lastUpdatedAt && (
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.75 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
           Last updated: {formatDateTime(lastUpdatedAt.toISOString())}
         </Typography>
       )}
       {errorMessage && (
-        <Typography variant="caption" color="error" display="block" sx={{ mt: 0.5 }}>
+        <Typography variant="caption" color="error" sx={{ display: 'block', mt: 0.5 }}>
           {errorMessage}
         </Typography>
       )}

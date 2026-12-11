@@ -6,7 +6,7 @@ import { LegalReviewNote } from '../../components/legal/LegalReviewNote'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h6" fontWeight={700} gutterBottom>{title}</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>{title}</Typography>
       {children}
     </Box>
   )
@@ -28,17 +28,17 @@ export function CookiePolicyPage() {
         approved by counsel. See DPDP_PROGRESS.md at the repo root for background.
       </LegalReviewNote>
 
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         This page explains what Farm2Home actually stores in your browser and which third-party
         scripts your browser loads when you use the app - it is not generic boilerplate. This
         supplements our{' '}
-        <Typography component={RouterLink} to="/privacy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+        <Typography component={RouterLink} to="/privacy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
           Privacy Notice
         </Typography>.
       </Typography>
 
       <Section title="1. Farm2Home does not set cookies">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           As of this audit, Farm2Home's own frontend does not set any browser cookies (via
           <code> document.cookie</code> or an HTTP <code>Set-Cookie</code> header). Where this page
           refers to a "cookie banner," it means the consent choice described in Section 3 below,
@@ -99,7 +99,7 @@ export function CookiePolicyPage() {
       </Section>
 
       <Section title="4. Optional analytics/marketing trackers">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           Farm2Home does not currently use any analytics, advertising, or marketing tracking
           service (no Google Analytics, Meta Pixel, Hotjar, or similar - confirmed by a repo-wide
           search). The consent banner shown across the app exists so that if we ever add one, it
@@ -110,7 +110,7 @@ export function CookiePolicyPage() {
       </Section>
 
       <Section title="5. Payments">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           When you pay online, our payment gateway (Razorpay) may load its own secure checkout
           script and set cookies/storage under its own domain to process the payment and prevent
           fraud - this is outside Farm2Home's control and governed by Razorpay's own policies.

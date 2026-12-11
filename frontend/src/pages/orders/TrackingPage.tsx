@@ -22,7 +22,7 @@ const FRESHNESS_META: Record<LocationFreshness, { label: string; color: 'success
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
-      <Typography variant="subtitle1" fontWeight={700} mb={1}>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>{title}</Typography>
       <Divider sx={{ mb: 2 }} />
       {children}
     </Paper>
@@ -99,9 +99,9 @@ export function TrackingPage() {
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
         <IconButton onClick={() => navigate(`/orders/${orderId}`)}><ArrowBack /></IconButton>
         <Box>
-          <Typography variant="h5" fontWeight={700}>Delivery Tracking</Typography>
+          <Typography variant="h5" sx={{ fontWeight: 700 }}>Delivery Tracking</Typography>
           {order && (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Order {order.orderNumber}
               {assignment && (
                 <>
@@ -140,7 +140,7 @@ export function TrackingPage() {
             {location && (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1.5 }}>
                 <Chip size="small" icon={<AccessTime fontSize="small" />} label={FRESHNESS_META[location.freshness].label} color={FRESHNESS_META[location.freshness].color} />
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   Updated {secondsAgo === 0 ? 'just now' : `${secondsAgo}s ago`}
                 </Typography>
               </Box>
@@ -153,15 +153,15 @@ export function TrackingPage() {
                 <>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
                     <Person color="action" />
-                    <Typography variant="body2" fontWeight={600}>{partner.name}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>{partner.name}</Typography>
                   </Box>
                   {partner.vehicleType && (
-                    <Typography variant="body2" color="text.secondary" mb={0.5}>Vehicle: {partner.vehicleType}</Typography>
+                    <Typography variant="body2" sx={{ color: 'text.secondary', mb: 0.5 }}>Vehicle: {partner.vehicleType}</Typography>
                   )}
-                  <Typography variant="body2" color="text.secondary">Mobile: {partner.mobile}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>Mobile: {partner.mobile}</Typography>
                 </>
               ) : (
-                <Typography variant="body2" color="text.secondary">Partner details unavailable.</Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>Partner details unavailable.</Typography>
               )}
             </Section>
           </Box>

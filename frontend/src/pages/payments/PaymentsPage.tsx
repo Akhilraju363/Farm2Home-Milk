@@ -84,7 +84,7 @@ function MyPaymentsList() {
       ) : !isLoading && payments.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <PaymentIcon sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700}>No payments yet.</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>No payments yet.</Typography>
         </Paper>
       ) : (
         <DataGrid
@@ -105,7 +105,7 @@ function MyPaymentsList() {
 
       {!isLoading && !isError && totalElements > 0 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3, flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {totalElements.toLocaleString()} payment{totalElements === 1 ? '' : 's'} • Page {page + 1} of {Math.max(totalPages, 1)}
           </Typography>
           <Pagination count={totalPages} page={page + 1} onChange={(_e, p) => setPage(p - 1)} color="primary" size="small" />
@@ -196,22 +196,22 @@ function AdminPaymentsTable() {
 
       {summary && (
         <Grid container spacing={2} sx={{ mb: 3 }}>
-          <Grid item xs={6} sm={4}>
+          <Grid size={{ xs: 6, sm: 4 }}>
             <Card variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-              <Typography variant="h6" fontWeight={700}>{summary.totalPayments.toLocaleString()}</Typography>
-              <Typography variant="caption" color="text.secondary">Payments (this view)</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>{summary.totalPayments.toLocaleString()}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Payments (this view)</Typography>
             </Card>
           </Grid>
-          <Grid item xs={6} sm={4}>
+          <Grid size={{ xs: 6, sm: 4 }}>
             <Card variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-              <Typography variant="h6" fontWeight={700}>{formatCurrency(summary.totalAmount)}</Typography>
-              <Typography variant="caption" color="text.secondary">Total Amount</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>{formatCurrency(summary.totalAmount)}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Total Amount</Typography>
             </Card>
           </Grid>
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Card variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-              <Typography variant="h6" fontWeight={700}>{formatCurrency(summary.successAmount)}</Typography>
-              <Typography variant="caption" color="text.secondary">Successful Amount</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>{formatCurrency(summary.successAmount)}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Successful Amount</Typography>
             </Card>
           </Grid>
         </Grid>
@@ -228,12 +228,12 @@ function AdminPaymentsTable() {
         <TextField
           size="small" label="From" type="date" value={dateFrom}
           onChange={(e) => { setDateFrom(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <TextField
           size="small" label="To" type="date" value={dateTo}
           onChange={(e) => { setDateTo(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <Button
           variant="outlined" startIcon={exporting === 'CSV' ? <CircularProgress size={16} /> : <Download />}
@@ -265,7 +265,7 @@ function AdminPaymentsTable() {
       ) : !isLoading && rows.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <PaymentIcon sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {hasActiveFilters ? 'No payments match your filters.' : 'No payments found.'}
           </Typography>
           {hasActiveFilters && <Button onClick={resetFilters} sx={{ mt: 1 }}>Clear Filters</Button>}
@@ -290,7 +290,7 @@ function AdminPaymentsTable() {
 
       {!isLoading && !isError && totalElements > 0 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3, flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {totalElements.toLocaleString()} payment{totalElements === 1 ? '' : 's'} • Page {page + 1} of {Math.max(totalPages, 1)}
           </Typography>
           <Pagination count={totalPages} page={page + 1} onChange={(_e, p) => setPage(p - 1)} color="primary" size="small" />

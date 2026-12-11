@@ -23,7 +23,7 @@ const STOCK_STATUS_COLOR: Record<ProductStockStatus, 'success' | 'warning' | 'er
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: '100%' }}>
-      <Typography variant="subtitle1" fontWeight={700} gutterBottom>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 700 }} gutterBottom>{title}</Typography>
       <Divider sx={{ mb: 2 }} />
       {children}
     </Paper>
@@ -33,8 +33,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Box sx={{ mb: 1.5 }}>
-      <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
-      <Typography variant="body2" fontWeight={500}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>{label}</Typography>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>{value}</Typography>
     </Box>
   )
 }
@@ -105,7 +105,7 @@ export function ProductDetailsPage() {
         <Skeleton width={160} height={40} sx={{ mb: 2 }} />
         <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <Grid item xs={12} md={6} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
+            <Grid size={{ xs: 12, md: 6 }} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
           ))}
         </Grid>
       </Box>
@@ -134,10 +134,10 @@ export function ProductDetailsPage() {
           </Avatar>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" fontWeight={700}>{product.name}</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>{product.name}</Typography>
               <Chip label={product.active ? 'Active' : 'Inactive'} size="small" color={product.active ? 'success' : 'default'} />
             </Box>
-            <Typography variant="body2" color="text.secondary">{product.categoryName ?? 'Uncategorized'}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>{product.categoryName ?? 'Uncategorized'}</Typography>
           </Box>
         </Box>
         {canWrite && (
@@ -146,26 +146,26 @@ export function ProductDetailsPage() {
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Overview">
             <Field label="Description" value={product.description || 'No description provided.'} />
             <Field label="Category" value={product.categoryName ?? 'Uncategorized'} />
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Pricing">
             <Field label="Price" value={`${formatCurrency(product.price)} / ${product.unit}`} />
             <Field label="Unit" value={`${PRODUCT_UNIT_LABELS[product.unit]} (${product.unit})`} />
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Stock">
             <Field label="Current Stock" value={`${product.stockQuantity} ${product.unit}`} />
             <Field label="Minimum Stock" value={`${product.minimumStockQuantity} ${product.unit}`} />
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">Stock Status</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Stock Status</Typography>
               <Chip
                 label={STOCK_STATUS_LABELS[product.stockStatus]}
                 size="small"
@@ -176,21 +176,21 @@ export function ProductDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Availability">
             <Chip
               label={product.availability ? 'Available' : 'Unavailable'}
               color={product.availability ? 'success' : 'default'}
               sx={{ fontWeight: 600, mb: 1.5 }}
             />
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Determined by the backend from the product's active status and current stock -
               available only while the product is active and in stock.
             </Typography>
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Product Information">
             <Field label="Product ID" value={<Typography variant="caption" sx={{ fontFamily: 'monospace' }}>{product.id}</Typography>} />
             <Field label="Created" value={formatDateTime(product.createdAt)} />
@@ -198,13 +198,13 @@ export function ProductDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Activity">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
               <AddCircleOutlined fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Product created</Typography>
-                <Typography variant="caption" color="text.secondary">{formatDateTime(product.createdAt)}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(product.createdAt)}</Typography>
               </Box>
             </Box>
             {product.updatedAt !== product.createdAt && (
@@ -212,7 +212,7 @@ export function ProductDetailsPage() {
                 <EditCalendar fontSize="small" color="action" sx={{ mt: 0.25 }} />
                 <Box>
                   <Typography variant="body2">Last updated</Typography>
-                  <Typography variant="caption" color="text.secondary">{formatDateTime(product.updatedAt)}</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(product.updatedAt)}</Typography>
                 </Box>
               </Box>
             )}
@@ -221,15 +221,15 @@ export function ProductDetailsPage() {
       </Grid>
 
       <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, mt: 2 }}>
-        <Typography variant="subtitle1" fontWeight={700} gutterBottom>Ratings & Reviews</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} gutterBottom>Ratings & Reviews</Typography>
         <Divider sx={{ mb: 2 }} />
 
         {ratingSummary && ratingSummary.totalReviews > 0 ? (
           <Box sx={{ display: 'flex', gap: 4, flexWrap: 'wrap', mb: 3 }}>
             <Box sx={{ textAlign: 'center', minWidth: 120 }}>
-              <Typography variant="h3" fontWeight={700}>{ratingSummary.averageRating.toFixed(1)}</Typography>
+              <Typography variant="h3" sx={{ fontWeight: 700 }}>{ratingSummary.averageRating.toFixed(1)}</Typography>
               <Rating value={ratingSummary.averageRating} precision={0.1} readOnly />
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
                 {ratingSummary.totalReviews} review{ratingSummary.totalReviews === 1 ? '' : 's'}
               </Typography>
             </Box>
@@ -241,14 +241,14 @@ export function ProductDetailsPage() {
                   <Box key={star} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
                     <Typography variant="caption" sx={{ width: 12 }}>{star}</Typography>
                     <LinearProgress variant="determinate" value={pct} sx={{ flex: 1, height: 6, borderRadius: 1 }} />
-                    <Typography variant="caption" color="text.secondary" sx={{ width: 24, textAlign: 'right' }}>{count}</Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', width: 24, textAlign: 'right' }}>{count}</Typography>
                   </Box>
                 )
               })}
             </Box>
           </Box>
         ) : (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
             No reviews yet for this product.
           </Typography>
         )}
@@ -263,15 +263,15 @@ export function ProductDetailsPage() {
                   primary={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                       <Rating value={r.rating} size="small" readOnly />
-                      <Typography variant="body2" fontWeight={600}>{r.customerDisplayName ?? 'Customer'}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{r.customerDisplayName ?? 'Customer'}</Typography>
                     </Box>
                   }
                   secondary={
                     <>
                       {r.reviewText && (
-                        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{r.reviewText}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>{r.reviewText}</Typography>
                       )}
-                      <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                         {formatDateTime(r.createdAt)}
                       </Typography>
                     </>

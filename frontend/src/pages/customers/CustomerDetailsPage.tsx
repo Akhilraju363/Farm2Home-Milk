@@ -27,7 +27,7 @@ function Section({ title, action, children }: { title: string; action?: React.Re
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: '100%' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
-        <Typography variant="subtitle1" fontWeight={700}>{title}</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{title}</Typography>
         {action}
       </Box>
       <Divider sx={{ mb: 2 }} />
@@ -39,8 +39,8 @@ function Section({ title, action, children }: { title: string; action?: React.Re
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Box sx={{ mb: 1.5 }}>
-      <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
-      <Typography variant="body2" fontWeight={500}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>{label}</Typography>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>{value}</Typography>
     </Box>
   )
 }
@@ -161,7 +161,7 @@ export function CustomerDetailsPage() {
         <Skeleton width={160} height={40} sx={{ mb: 2 }} />
         <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <Grid item xs={12} md={6} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
+            <Grid size={{ xs: 12, md: 6 }} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
           ))}
         </Grid>
       </Box>
@@ -190,20 +190,20 @@ export function CustomerDetailsPage() {
           </Avatar>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" fontWeight={700}>{customer.firstName} {customer.lastName}</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>{customer.firstName} {customer.lastName}</Typography>
               <Chip
                 label={CUSTOMER_STATUS_LABELS[customer.status]} size="small"
                 color={customer.status === 'ACTIVE' ? 'success' : customer.status === 'SUSPENDED' ? 'error' : 'default'}
               />
             </Box>
-            <Typography variant="body2" color="text.secondary">{customer.customerCode}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>{customer.customerCode}</Typography>
           </Box>
         </Box>
         <Button variant="contained" startIcon={<Edit />} onClick={() => setEditOpen(true)}>Edit</Button>
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Overview">
             <Field label="Full Name" value={`${customer.firstName} ${customer.lastName}`} />
             <Field label="Customer ID" value={customer.customerCode} />
@@ -211,14 +211,14 @@ export function CustomerDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Contact Information">
             <Field label="Mobile Number" value={customer.mobile} />
             <Field label="Email" value={customer.email || 'Not provided'} />
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Profile Image">
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
               <Avatar src={customer.profileImageUrl ?? undefined} sx={{ width: 72, height: 72, bgcolor: 'action.hover' }}>
@@ -234,18 +234,18 @@ export function CustomerDetailsPage() {
                   {customer.profileImageUrl ? 'Replace Image' : 'Upload Image'}
                 </Button>
                 <input ref={fileInputRef} type="file" accept={ACCEPTED_IMAGE_TYPES.join(',')} hidden onChange={handleFileSelect} />
-                <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                   JPEG, PNG, or WEBP. Max 5 MB.
                 </Typography>
-                {imageError && <Typography variant="caption" color="error" display="block">{imageError}</Typography>}
+                {imageError && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{imageError}</Typography>}
               </Box>
             </Box>
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Account Status">
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
               Current status: <strong>{CUSTOMER_STATUS_LABELS[customer.status]}</strong>
             </Typography>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -262,7 +262,7 @@ export function CustomerDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section
             title="Addresses"
             action={<Button size="small" startIcon={<Add />} onClick={openAddAddress}>Add Address</Button>}
@@ -270,7 +270,7 @@ export function CustomerDetailsPage() {
             {addressesLoading ? (
               <Skeleton variant="rectangular" height={80} sx={{ borderRadius: 1 }} />
             ) : addresses.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">No saved addresses.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>No saved addresses.</Typography>
             ) : (
               <List disablePadding>
                 {addresses.map((a) => (
@@ -279,7 +279,7 @@ export function CustomerDetailsPage() {
                     <ListItemText
                       primary={
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                          <Typography variant="body2" fontWeight={600}>{a.addressLine1}{a.addressLine2 ? `, ${a.addressLine2}` : ''}</Typography>
+                          <Typography variant="body2" sx={{ fontWeight: 600 }}>{a.addressLine1}{a.addressLine2 ? `, ${a.addressLine2}` : ''}</Typography>
                           {a.defaultAddress && <Chip label="Default" size="small" color="primary" sx={{ height: 18, fontSize: 10 }} />}
                         </Box>
                       }
@@ -297,12 +297,12 @@ export function CustomerDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Subscriptions">
             {subscriptionsLoading ? (
               <Skeleton variant="rectangular" height={80} sx={{ borderRadius: 1 }} />
             ) : subscriptions.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">No active subscriptions.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>No active subscriptions.</Typography>
             ) : (
               <List disablePadding>
                 {subscriptions.map((s) => (
@@ -320,12 +320,12 @@ export function CustomerDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Orders">
             {ordersLoading ? (
               <Skeleton variant="rectangular" height={80} sx={{ borderRadius: 1 }} />
             ) : orders.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">No orders found.</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>No orders found.</Typography>
             ) : (
               <List disablePadding>
                 {orders.map((o) => (
@@ -340,13 +340,13 @@ export function CustomerDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Activity">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
               <AddCircleOutlined fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Account created</Typography>
-                <Typography variant="caption" color="text.secondary">{formatDateTime(customer.createdAt)}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(customer.createdAt)}</Typography>
               </Box>
             </Box>
             <Box sx={{ display: 'flex', gap: 1.5 }}>

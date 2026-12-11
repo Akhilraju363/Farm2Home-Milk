@@ -173,20 +173,20 @@ export function CheckoutPage() {
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                 <LocationOn color="action" sx={{ mt: 0.25 }} />
                 <Box>
-                  <Typography variant="caption" color="text.secondary" display="block">Delivering to</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>Delivering to</Typography>
                   {defaultAddress ? (
-                    <Typography variant="body2" fontWeight={600}>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
                       {defaultAddress.addressLine1}, {defaultAddress.city}
                     </Typography>
                   ) : (
-                    <Typography variant="body2" color="text.secondary">No delivery address set</Typography>
+                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>No delivery address set</Typography>
                   )}
                   {!availabilityLoading && (
                     availability?.deliveryAvailable === true ? (
                       <Box sx={{ mt: 0.5, display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
                         <Chip size="small" color="success" icon={<CheckCircle sx={{ fontSize: 14 }} />} label="Delivery available" />
                         {availability.routeName && (
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                             Estimated delivery area: <strong>{availability.routeName}</strong>
                           </Typography>
                         )}
@@ -194,7 +194,7 @@ export function CheckoutPage() {
                     ) : availability?.deliveryAvailable === false ? (
                       <Box sx={{ mt: 0.5 }}>
                         <Chip size="small" color="error" label="Delivery unavailable" />
-                        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
                           You are {availability.distanceKm} km from Farm2Home. Our current delivery radius is {availability.deliveryRadiusKm} km.
                         </Typography>
                       </Box>
@@ -212,22 +212,21 @@ export function CheckoutPage() {
           </Paper>
 
           <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 2 }}>
-            <Typography variant="subtitle1" fontWeight={700} mb={1.5}>Delivery Date</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>Delivery Date</Typography>
             <TextField
               type="date" size="small" fullWidth value={orderDate}
               onChange={(e) => setOrderDate(e.target.value)}
-              InputLabelProps={{ shrink: true }}
-              inputProps={{ min: dayjs().format('YYYY-MM-DD') }}
+              slotProps={{ htmlInput: { min: dayjs().format('YYYY-MM-DD') }, inputLabel: { shrink: true } }}
             />
           </Paper>
 
           <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 2 }}>
-            <Typography variant="subtitle1" fontWeight={700} mb={1.5}>Payment Method</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>Payment Method</Typography>
             <PaymentMethodSelector value={paymentMethod} onChange={setPaymentMethod} disabled={placing} />
           </Paper>
 
           <Paper variant="outlined" sx={{ borderRadius: 2 }}>
-            <Typography variant="subtitle1" fontWeight={700} sx={{ p: 2.5, pb: 1.5 }}>Items</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, p: 2.5, pb: 1.5 }}>Items</Typography>
             <List disablePadding>
               {items.map((item, idx) => (
                 <ListItem key={item.id} divider={idx < items.length - 1} sx={{ opacity: item.available ? 1 : 0.6 }}>
@@ -235,7 +234,7 @@ export function CheckoutPage() {
                     primary={item.productName ?? 'Product'}
                     secondary={item.available ? `${item.quantity} ${item.unit ?? ''} × ${formatCurrency(item.unitPrice)}` : (item.unavailableReason ?? 'Unavailable')}
                   />
-                  <Typography variant="body2" fontWeight={600}>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {item.available ? formatCurrency(item.subtotal) : '—'}
                   </Typography>
                 </ListItem>
@@ -246,15 +245,15 @@ export function CheckoutPage() {
 
         <Box sx={{ flex: 1, minWidth: { md: 300 } }}>
           <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, position: { md: 'sticky' }, top: { md: 88 } }}>
-            <Typography variant="subtitle1" fontWeight={700} mb={2}>Order Summary</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>Order Summary</Typography>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-              <Typography variant="body2" color="text.secondary">Subtotal</Typography>
-              <Typography variant="body2" fontWeight={600}>{formatCurrency(cart?.subtotal)}</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>Subtotal</Typography>
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>{formatCurrency(cart?.subtotal)}</Typography>
             </Box>
             <Divider sx={{ my: 1.5 }} />
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
-              <Typography variant="subtitle1" fontWeight={700}>Total</Typography>
-              <Typography variant="subtitle1" fontWeight={700}>{formatCurrency(cart?.subtotal)}</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Total</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{formatCurrency(cart?.subtotal)}</Typography>
             </Box>
             <Button
               variant="contained" fullWidth size="large"
@@ -265,11 +264,11 @@ export function CheckoutPage() {
                 : paymentMethod === 'RAZORPAY' ? 'Place Order & Pay' : 'Place Order'}
             </Button>
             {knownOutOfRadius && (
-              <Typography variant="caption" color="error" display="block" sx={{ mt: 1 }}>
+              <Typography variant="caption" color="error" sx={{ display: 'block', mt: 1 }}>
                 Delivery isn't available to your current address.
               </Typography>
             )}
-            <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1.5 }}>
               {paymentMethod === 'RAZORPAY'
                 ? 'You\'ll pay securely with Razorpay right after placing the order.'
                 : paymentMethod === 'CASH'
@@ -281,7 +280,7 @@ export function CheckoutPage() {
       </Box>
 
       <Dialog open={Boolean(onlineResult)} maxWidth="xs" fullWidth>
-        <DialogTitle fontWeight={700}>Order Placed</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 700 }}>Order Placed</DialogTitle>
         <DialogContent>
           {onlineResult && (
             <PaymentResultView payment={onlineResult.payment} outcome={onlineResult.outcome} message={onlineResult.message} />

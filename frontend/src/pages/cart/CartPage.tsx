@@ -69,8 +69,8 @@ export function CartPage() {
       ) : items.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <ShoppingCartOutlined sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>Your cart is empty</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>Your cart is empty</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
             Browse the shop and add products to get started.
           </Typography>
           <Button variant="contained" startIcon={<Storefront />} onClick={() => navigate('/products')}>
@@ -107,9 +107,9 @@ export function CartPage() {
                     </Box>
 
                     <Box sx={{ flex: 1, minWidth: 160 }}>
-                      <Typography variant="body1" fontWeight={600}>{item.productName ?? 'Product'}</Typography>
+                      <Typography variant="body1" sx={{ fontWeight: 600 }}>{item.productName ?? 'Product'}</Typography>
                       {item.available ? (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           {formatCurrency(item.unitPrice)} {item.unit ? `/ ${item.unit}` : ''}
                         </Typography>
                       ) : (
@@ -122,7 +122,7 @@ export function CartPage() {
                         <IconButton size="small" onClick={() => changeQuantity(item, -1)} disabled={updateMutation.isPending || removeMutation.isPending}>
                           <Remove fontSize="small" />
                         </IconButton>
-                        <Typography variant="body2" fontWeight={600} sx={{ minWidth: 24, textAlign: 'center' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 24, textAlign: 'center' }}>
                           {item.quantity}
                         </Typography>
                         <IconButton size="small" onClick={() => changeQuantity(item, 1)} disabled={updateMutation.isPending || removeMutation.isPending}>
@@ -131,7 +131,7 @@ export function CartPage() {
                       </Box>
                     )}
 
-                    <Typography variant="body1" fontWeight={700} sx={{ minWidth: 90, textAlign: 'right' }}>
+                    <Typography variant="body1" sx={{ fontWeight: 700, minWidth: 90, textAlign: 'right' }}>
                       {item.available ? formatCurrency(item.subtotal) : '—'}
                     </Typography>
 
@@ -146,15 +146,15 @@ export function CartPage() {
 
           <Box sx={{ flex: 1, minWidth: { md: 300 } }}>
             <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, position: { md: 'sticky' }, top: { md: 88 } }}>
-              <Typography variant="subtitle1" fontWeight={700} mb={2}>Order Summary</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>Order Summary</Typography>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                <Typography variant="body2" color="text.secondary">Subtotal</Typography>
-                <Typography variant="body2" fontWeight={600}>{formatCurrency(availableSubtotal)}</Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>Subtotal</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>{formatCurrency(availableSubtotal)}</Typography>
               </Box>
               <Divider sx={{ my: 1.5 }} />
               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
-                <Typography variant="subtitle1" fontWeight={700}>Total</Typography>
-                <Typography variant="subtitle1" fontWeight={700}>{formatCurrency(availableSubtotal)}</Typography>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Total</Typography>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{formatCurrency(availableSubtotal)}</Typography>
               </Box>
               <Button
                 variant="contained" fullWidth size="large" endIcon={<ArrowForward />}

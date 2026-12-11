@@ -7,7 +7,7 @@ import { COMPANY_LEGAL_NAME, GRIEVANCE_OFFICER } from '../../constants/legal'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h6" fontWeight={700} gutterBottom>{title}</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>{title}</Typography>
       {children}
     </Box>
   )
@@ -36,17 +36,17 @@ export function TermsPage() {
         <Typography variant="body2">
           By creating a Farm2Home account or placing an order, you agree to these Terms &
           Conditions, our{' '}
-          <Typography component={RouterLink} to="/privacy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/privacy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Privacy Notice
           </Typography>, and our{' '}
-          <Typography component={RouterLink} to="/refund-policy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/refund-policy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Refund & Cancellation Policy
           </Typography>.
         </Typography>
       </Section>
 
       <Section title="2. Eligibility and your account">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           You need a Farm2Home account to place an order. Registration requires a valid 10-digit
           Indian mobile number, verified by a one-time password sent to that number. You are
           responsible for keeping your password confidential and for all activity that happens
@@ -75,12 +75,12 @@ export function TermsPage() {
       </Section>
 
       <Section title="4. Pricing and payment">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           Prices shown at checkout are what you pay for that order. You can pay by UPI/online
           payment, your Farm2Home wallet balance, or cash on delivery, depending on what's offered
           for your order. Online payments are processed by our payment gateway (Razorpay) - see
           our{' '}
-          <Typography component={RouterLink} to="/privacy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/privacy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Privacy Notice
           </Typography>{' '}
           for what we do and don't see of that transaction.
@@ -93,7 +93,7 @@ export function TermsPage() {
       </Section>
 
       <Section title="5. Delivery">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           You choose a delivery slot and address when ordering or subscribing. We aim to deliver
           within your chosen slot, but delivery times can be affected by factors outside our
           control (traffic, weather, product availability). For an active delivery, you can track
@@ -110,7 +110,7 @@ export function TermsPage() {
       <Section title="6. Cancellations and refunds">
         <Typography variant="body2">
           See our{' '}
-          <Typography component={RouterLink} to="/refund-policy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/refund-policy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Refund & Cancellation Policy
           </Typography>{' '}
           for how order and subscription cancellation works, and how refunds are handled for each
@@ -166,7 +166,7 @@ export function TermsPage() {
       </Section>
 
       <Section title="12. Account suspension or termination">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           You can stop using Farm2Home at any time. We may suspend or deactivate an account that
           we reasonably believe is being used fraudulently or in violation of these Terms.
         </Typography>
@@ -194,20 +194,20 @@ export function TermsPage() {
       </Section>
 
       <Section title="15. Data protection">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           {COMPANY_LEGAL_NAME} processes your personal data in accordance with the Digital
           Personal Data Protection Act, 2023 and our{' '}
-          <Typography component={RouterLink} to="/privacy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/privacy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Privacy Notice
           </Typography>, which describes in full what data we collect, why, who we share it with,
           how long we keep it, and the rights available to you (access, correction, erasure, and
           withdrawal of consent).
         </Typography>
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           Where we rely on your consent for a particular purpose (for example, marketing
           communications), that consent is collected separately and specifically for that purpose,
           and you may withdraw it at any time through your account settings or by submitting a{' '}
-          <Typography component={RouterLink} to="/data-rights-request" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/data-rights-request" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Data Rights Request
           </Typography>. Withdrawing consent does not affect the lawfulness of processing carried
           out before the withdrawal, and does not affect processing that is necessary to provide

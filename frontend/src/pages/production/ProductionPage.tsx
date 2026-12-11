@@ -1,5 +1,5 @@
 import { Box, TextField, MenuItem, Chip, Tooltip, IconButton, Alert, Button } from '@mui/material'
-import { DataGrid, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid'
+import { DataGrid, type GridColDef } from '@mui/x-data-grid'
 import { Refresh } from '@mui/icons-material'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -36,7 +36,7 @@ export function ProductionPage() {
   const columns: GridColDef[] = [
     {
       field: 'collectionDate', headerName: 'Date', width: 120,
-      valueGetter: ({ value }: GridValueGetterParams) => formatDate(value as string),
+      valueFormatter: (value?: string | null) => formatDate(value),
     },
     {
       field: 'session', headerName: 'Session', width: 110,
@@ -50,15 +50,15 @@ export function ProductionPage() {
     },
     {
       field: 'quantityLiters', headerName: 'Quantity (L)', width: 130, type: 'number',
-      valueGetter: ({ value }: GridValueGetterParams) => Number(value).toFixed(2),
+      valueFormatter: (value?: number | null) => value != null ? Number(value).toFixed(2) : '—',
     },
     {
       field: 'fatPercentage', headerName: 'Fat %', width: 100, type: 'number',
-      valueGetter: ({ value }: GridValueGetterParams) => value != null ? `${Number(value).toFixed(2)}%` : '—',
+      valueFormatter: (value?: number | null) => value != null ? `${Number(value).toFixed(2)}%` : '—',
     },
     {
       field: 'snfPercentage', headerName: 'SNF %', width: 100, type: 'number',
-      valueGetter: ({ value }: GridValueGetterParams) => value != null ? `${Number(value).toFixed(2)}%` : '—',
+      valueFormatter: (value?: number | null) => value != null ? `${Number(value).toFixed(2)}%` : '—',
     },
     {
       field: 'qualityGrade', headerName: 'Grade', width: 90,

@@ -1,6 +1,6 @@
 import { Box, TextField, MenuItem, Chip, Tooltip, IconButton, Alert, Button } from '@mui/material'
 import { alpha } from '@mui/material/styles'
-import { DataGrid, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid'
+import { DataGrid, type GridColDef } from '@mui/x-data-grid'
 import { Refresh, Warning } from '@mui/icons-material'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -60,7 +60,7 @@ export function InventoryPage() {
     },
     {
       field: 'unitPrice', headerName: 'Unit Price', width: 120,
-      valueGetter: ({ value }: GridValueGetterParams) => value != null ? formatCurrency(value as number) : '—',
+      valueFormatter: (value?: number | null) => formatCurrency(value),
     },
     { field: 'supplier', headerName: 'Supplier', flex: 1, minWidth: 130 },
   ]

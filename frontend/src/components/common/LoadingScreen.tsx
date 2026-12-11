@@ -32,7 +32,7 @@ export function LoadingScreen() {
         <YardIcon sx={{ fontSize: 48, color: '#e8f5e9' }} />
       </Box>
 
-      <Typography variant="h4" fontWeight={700} color="primary.dark">
+      <Typography variant="h4" sx={{ fontWeight: 700, color: 'primary.dark' }}>
         Farm2Home
       </Typography>
       <Typography

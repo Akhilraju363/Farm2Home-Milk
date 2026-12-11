@@ -87,13 +87,13 @@ export function ReviewDialog({ open, orderId, review, onClose, onSaved }: Props)
 
   return (
     <Dialog open={open} onClose={busy ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Your Review' : 'Rate This Product'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Your Review' : 'Rate This Product'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
 
           {isEdit ? (
-            <Typography variant="body2" color="text.secondary">{review?.productName}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>{review?.productName}</Typography>
           ) : (
             <Controller
               name="productId"
@@ -114,7 +114,7 @@ export function ReviewDialog({ open, orderId, review, onClose, onSaved }: Props)
           )}
 
           <Box>
-            <Typography variant="caption" color="text.secondary" display="block" gutterBottom>Rating</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }} gutterBottom>Rating</Typography>
             <Controller
               name="rating"
               control={control}
@@ -122,7 +122,7 @@ export function ReviewDialog({ open, orderId, review, onClose, onSaved }: Props)
                 <Rating {...field} value={field.value || 0} onChange={(_, v) => field.onChange(v ?? 0)} size="large" />
               )}
             />
-            {errors.rating && <Typography variant="caption" color="error" display="block">{errors.rating.message}</Typography>}
+            {errors.rating && <Typography variant="caption" color="error" sx={{ display: 'block' }}>{errors.rating.message}</Typography>}
           </Box>
 
           <TextField

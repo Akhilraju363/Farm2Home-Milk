@@ -20,14 +20,14 @@ export function LegalPageLayout({ title, lastUpdated, children }: Props) {
           <ArrowBack />
         </IconButton>
         <Agriculture color="success" />
-        <Typography variant="subtitle1" fontWeight={700}>Farm2Home Milk</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Farm2Home Milk</Typography>
       </Box>
 
       <Container maxWidth="md" sx={{ flex: 1, pb: 4 }}>
         <Paper variant="outlined" sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 2 }}>
-          <Typography variant="h4" fontWeight={700} gutterBottom>{title}</Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700 }} gutterBottom>{title}</Typography>
           {lastUpdated && (
-            <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 3 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 3 }}>
               Last updated: {lastUpdated}
             </Typography>
           )}

@@ -25,7 +25,7 @@ function ChartCard({ title, action, children }: { title: string; action?: React.
   return (
     <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, p: 2.5 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-        <Typography variant="subtitle1" fontWeight={600}>{title}</Typography>
+        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{title}</Typography>
         {action}
       </Box>
       {children}
@@ -104,18 +104,18 @@ export function DashboardPage() {
   return (
     <Box>
       {/* Welcome header */}
-      <Box mb={3}>
-        <Typography variant="h5" fontWeight={700}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h5" sx={{ fontWeight: 700 }}>
           {greeting()}, {user?.username ?? 'Admin'}.
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Here's what's happening on your farm today.
         </Typography>
       </Box>
 
       {/* KPI cards */}
-      <Grid container spacing={2} mb={3}>
-        <Grid item xs={12} sm={6} md={4} lg={2.4}>
+      <Grid container spacing={2} sx={{ mb: 3 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}>
           <StatCard
             title="Today's Revenue"
             value={formatCurrency(summary?.revenueToday ?? 0)}
@@ -123,7 +123,7 @@ export function DashboardPage() {
             color="#2E7D32"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={4} lg={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}>
           <StatCard
             title="Today's Orders"
             value={summary?.todaysOrders ?? 0}
@@ -131,7 +131,7 @@ export function DashboardPage() {
             color="#1565C0"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={4} lg={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}>
           <StatCard
             title="Monthly Revenue"
             value={formatCurrency(summary?.revenueThisMonth ?? 0)}
@@ -139,7 +139,7 @@ export function DashboardPage() {
             color="#0277BD"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={4} lg={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}>
           <StatCard
             title="Total Customers"
             value={(summary?.totalCustomers ?? 0).toLocaleString()}
@@ -148,7 +148,7 @@ export function DashboardPage() {
             subtitle={`+${newCustomersThisWeek} this week`}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={4} lg={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}>
           <StatCard
             title="Active Subs"
             value={(summary?.activeSubscriptions ?? 0).toLocaleString()}
@@ -160,8 +160,8 @@ export function DashboardPage() {
 
       <Grid container spacing={2}>
         {/* Main column */}
-        <Grid item xs={12} lg={8}>
-          <Box mb={2}>
+        <Grid size={{ xs: 12, lg: 8 }}>
+          <Box sx={{ mb: 2 }}>
             <ChartCard title="Revenue Trend (Last 7 Days)">
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={revenueChartData}>
@@ -181,11 +181,11 @@ export function DashboardPage() {
           <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3 }}>
             <CardContent>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                <Typography variant="subtitle1" fontWeight={600}>Recent Orders</Typography>
+                <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>Recent Orders</Typography>
                 <Button size="small" onClick={() => navigate('/orders')}>View All</Button>
               </Box>
               {recentOrders.length === 0 ? (
-                <Typography color="text.secondary" variant="body2" textAlign="center" py={3}>
+                <Typography sx={{ color: 'text.secondary', textAlign: 'center', py: 3 }} variant="body2">
                   No recent orders
                 </Typography>
               ) : (
@@ -195,13 +195,13 @@ export function DashboardPage() {
                     sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', py: 1.25, borderBottom: '1px solid', borderColor: 'divider' }}
                   >
                     <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="body2" fontWeight={600} color="primary.main">{order.orderNumber}</Typography>
-                      <Typography variant="caption" color="text.secondary" noWrap>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'primary.main' }}>{order.orderNumber}</Typography>
+                      <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>
                         {customerNameById.get(order.customerId) ?? '—'}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                      <Typography variant="body2" fontWeight={500}>
+                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
                         {formatCurrency(order.totalAmount)}
                       </Typography>
                       <Chip
@@ -219,10 +219,10 @@ export function DashboardPage() {
         </Grid>
 
         {/* Right sidebar */}
-        <Grid item xs={12} lg={4}>
-          <Box mb={2}>
+        <Grid size={{ xs: 12, lg: 4 }}>
+          <Box sx={{ mb: 2 }}>
             <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, p: 2.5 }}>
-              <Typography variant="subtitle1" fontWeight={600} mb={2}>Quick Actions</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 2 }}>Quick Actions</Typography>
               <Button
                 fullWidth
                 variant="outlined"
@@ -233,15 +233,15 @@ export function DashboardPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                   <AddBox color="primary" />
                   <Box sx={{ textAlign: 'left' }}>
-                    <Typography variant="body2" fontWeight={600} color="text.primary">Add Product</Typography>
-                    <Typography variant="caption" color="text.secondary">Catalog entry</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>Add Product</Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>Catalog entry</Typography>
                   </Box>
                 </Box>
               </Button>
             </Card>
           </Box>
 
-          <Box mb={2}>
+          <Box sx={{ mb: 2 }}>
             <ChartCard title="Subscription Analytics (Last 7 Days)">
               <ResponsiveContainer width="100%" height={140}>
                 <BarChart data={subscriptionChartData}>
@@ -254,13 +254,13 @@ export function DashboardPage() {
           </Box>
 
           <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, p: 2.5 }}>
-            <Typography variant="subtitle1" fontWeight={600} mb={1}>Milk Production Today</Typography>
-            <Typography variant="h5" fontWeight={700} color="primary.main">
+            <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>Milk Production Today</Typography>
+            <Typography variant="h5" sx={{ fontWeight: 700, color: 'primary.main' }}>
               {(summary?.milkProductionToday ?? 0).toFixed(1)} L
             </Typography>
             {summary && summary.lowStockProductsCount > 0 && (
-              <Box mt={2}>
-                <Typography variant="caption" color="error.main">
+              <Box sx={{ mt: 2 }}>
+                <Typography variant="caption" sx={{ color: 'error.main' }}>
                   {summary.lowStockProductsCount} product{summary.lowStockProductsCount === 1 ? '' : 's'} low on stock
                 </Typography>
                 <LinearProgress variant="determinate" value={100} color="error" sx={{ mt: 0.5, height: 4, borderRadius: 2 }} />

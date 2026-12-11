@@ -154,7 +154,7 @@ export function MobileOtpDialog({ open, onClose }: MobileOtpDialogProps) {
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Sms color="primary" />
-            <Typography id="mobile-otp-dialog-title" variant="h6" fontWeight={700}>
+            <Typography id="mobile-otp-dialog-title" variant="h6" sx={{ fontWeight: 700 }}>
               {step === 'mobile' ? 'Sign in with Mobile OTP' : 'Enter Verification Code'}
             </Typography>
           </Box>
@@ -165,7 +165,7 @@ export function MobileOtpDialog({ open, onClose }: MobileOtpDialogProps) {
 
         {step === 'mobile' && (
           <Box>
-            <Typography variant="body2" color="text.secondary" mb={2.5}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
               We'll send a 6-digit code to your registered mobile number.
             </Typography>
             <TextField
@@ -178,9 +178,8 @@ export function MobileOtpDialog({ open, onClose }: MobileOtpDialogProps) {
               error={!!mobileError}
               helperText={mobileError}
               disabled={sending}
-              InputProps={{ startAdornment: <InputAdornment position="start">+91</InputAdornment> }}
+              slotProps={{ input: { startAdornment: <InputAdornment position="start">+91</InputAdornment> }, htmlInput: { inputMode: 'numeric', 'aria-label': 'Mobile number' } }}
               onKeyDown={(e) => e.key === 'Enter' && sendOtp()}
-              inputProps={{ inputMode: 'numeric', 'aria-label': 'Mobile number' }}
             />
             {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
             <Button
@@ -199,7 +198,7 @@ export function MobileOtpDialog({ open, onClose }: MobileOtpDialogProps) {
 
         {step === 'otp' && (
           <Box>
-            <Typography variant="body2" color="text.secondary" mb={2.5}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
               Enter the 6-digit code sent to <b>+91 {mobile}</b>.
             </Typography>
 
@@ -212,11 +211,11 @@ export function MobileOtpDialog({ open, onClose }: MobileOtpDialogProps) {
                   onChange={(e) => handleDigitChange(i, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(i, e)}
                   disabled={verifying}
-                  inputProps={{
+                  slotProps={{ htmlInput: {
                     maxLength: 1, inputMode: 'numeric',
                     style: { textAlign: 'center', fontSize: '1.25rem' },
                     'aria-label': `Digit ${i + 1} of 6`,
-                  }}
+                  } }}
                   sx={{ width: 46 }}
                 />
               ))}
@@ -247,7 +246,7 @@ export function MobileOtpDialog({ open, onClose }: MobileOtpDialogProps) {
               </Button>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 {cooldown > 0 ? (
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     Resend in {minutes}:{seconds}
                   </Typography>
                 ) : (

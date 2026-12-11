@@ -45,7 +45,7 @@ export function CustomerAutocomplete({ value, onChange, error, helperText }: Pro
         <Box component="li" {...props} key={c.id}>
           <Box>
             <Typography variant="body2">{c.firstName} {c.lastName}</Typography>
-            <Typography variant="caption" color="text.secondary">{c.mobile} • {c.customerCode}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>{c.mobile} • {c.customerCode}</Typography>
           </Box>
         </Box>
       )}
@@ -53,14 +53,17 @@ export function CustomerAutocomplete({ value, onChange, error, helperText }: Pro
         <TextField
           {...params}
           label="Customer" required size="small" error={error} helperText={helperText}
-          InputProps={{
-            ...params.InputProps,
-            endAdornment: (
-              <>
-                {isFetching && <CircularProgress size={16} />}
-                {params.InputProps.endAdornment}
-              </>
-            ),
+          slotProps={{
+            ...params.slotProps,
+            input: {
+              ...params.slotProps.input,
+              endAdornment: (
+                <>
+                  {isFetching && <CircularProgress size={16} />}
+                  {params.slotProps.input.endAdornment}
+                </>
+              ),
+            },
           }}
         />
       )}

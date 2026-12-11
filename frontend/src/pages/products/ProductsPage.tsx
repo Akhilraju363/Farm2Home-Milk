@@ -149,8 +149,8 @@ export function ProductsPage() {
       field: 'name', headerName: 'Product', flex: 1.4, minWidth: 180,
       renderCell: ({ row }) => (
         <Box sx={{ cursor: 'pointer', py: 0.5 }} onClick={() => navigate(`/products/${row.id}`)}>
-          <Typography variant="body2" fontWeight={600}>{row.name}</Typography>
-          <Typography variant="caption" color="text.secondary">{row.categoryName ?? 'Uncategorized'}</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>{row.name}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>{row.categoryName ?? 'Uncategorized'}</Typography>
         </Box>
       ),
     },
@@ -221,14 +221,14 @@ export function ProductsPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 260, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <TextField select size="small" label="Category" value={categoryFilter}
           onChange={(e) => { setCategoryFilter(e.target.value); setPage(0) }} sx={{ minWidth: 160 }}>
@@ -268,7 +268,7 @@ export function ProductsPage() {
         view === 'card' ? (
           <Grid container spacing={2}>
             {Array.from({ length: 8 }).map((_, i) => (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={i}><ProductCardSkeleton /></Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={i}><ProductCardSkeleton /></Grid>
             ))}
           </Grid>
         ) : (
@@ -277,7 +277,7 @@ export function ProductsPage() {
       ) : products.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <Storefront sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {hasActiveFilters ? 'No products match your search.' : 'No products have been added yet.'}
           </Typography>
           {hasActiveFilters ? (
@@ -290,7 +290,7 @@ export function ProductsPage() {
         <>
           <Grid container spacing={2}>
             {products.map((p) => (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={p.id}>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={p.id}>
                 <ProductCard
                   product={p}
                   canWrite={canWrite}
@@ -315,7 +315,7 @@ export function ProductsPage() {
 
       {!isLoading && !isError && totalElements > 0 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3, flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {totalElements.toLocaleString()} product{totalElements === 1 ? '' : 's'} • Page {page + 1} of {Math.max(totalPages, 1)}
           </Typography>
           <Pagination

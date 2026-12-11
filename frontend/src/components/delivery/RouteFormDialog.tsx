@@ -106,7 +106,7 @@ export function RouteFormDialog({ open, route, onClose, onSaved }: Props) {
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle fontWeight={700}>{isEdit ? 'Edit Route' : 'Create Route'}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{isEdit ? 'Edit Route' : 'Create Route'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {serverError && <Alert severity="error">{serverError}</Alert>}
@@ -143,26 +143,26 @@ export function RouteFormDialog({ open, route, onClose, onSaved }: Props) {
           </Box>
 
           <Divider sx={{ my: 0.5 }} />
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             Coverage circle used to automatically select this route for a customer's delivery address.
             Leave blank if this route shouldn't be chosen automatically.
           </Typography>
           <Box sx={{ display: 'flex', gap: 2 }}>
             <TextField
               label="Center Latitude" type="number" fullWidth size="small"
-              inputProps={{ step: 'any' }}
+              slotProps={{ htmlInput: { step: 'any' } }}
               error={!!errors.centerLatitude} helperText={errors.centerLatitude?.message}
               {...register('centerLatitude')}
             />
             <TextField
               label="Center Longitude" type="number" fullWidth size="small"
-              inputProps={{ step: 'any' }}
+              slotProps={{ htmlInput: { step: 'any' } }}
               error={!!errors.centerLongitude} helperText={errors.centerLongitude?.message}
               {...register('centerLongitude')}
             />
             <TextField
               label="Coverage Radius (km)" type="number" fullWidth size="small"
-              inputProps={{ step: 'any', min: 0 }}
+              slotProps={{ htmlInput: { step: 'any', min: 0 } }}
               error={!!errors.radiusKm} helperText={errors.radiusKm?.message}
               {...register('radiusKm')}
             />

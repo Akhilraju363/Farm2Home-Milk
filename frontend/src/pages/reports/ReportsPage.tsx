@@ -21,7 +21,7 @@ const COLORS = ['#2E7D32', '#1565C0', '#C62828', '#F9A825', '#6A1B9A', '#00695C'
 function ReportCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 2.5 }}>
-      <Typography variant="subtitle1" fontWeight={600} mb={2}>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 2 }}>{title}</Typography>
       {children}
     </Card>
   )
@@ -120,17 +120,17 @@ export function ReportsPage() {
         </Box>
 
         {/* KPI row */}
-        <Grid container spacing={2} mb={3}>
+        <Grid container spacing={2} sx={{ mb: 3 }}>
           {[
             { label: 'Total Revenue', value: formatCurrency(totalRevenue) },
             { label: 'Total Orders', value: totalOrders.toLocaleString() },
             { label: 'Active Subscriptions', value: totalSubs.toLocaleString() },
             { label: 'Milk Produced', value: `${totalProduction.toFixed(1)} L` },
           ].map((kpi) => (
-            <Grid item xs={6} md={3} key={kpi.label}>
+            <Grid size={{ xs: 6, md: 3 }} key={kpi.label}>
               <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 2, textAlign: 'center' }}>
-                <Typography variant="h5" fontWeight={700} color="primary.main">{kpi.value}</Typography>
-                <Typography variant="caption" color="text.secondary">{kpi.label}</Typography>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: 'primary.main' }}>{kpi.value}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>{kpi.label}</Typography>
               </Card>
             </Grid>
           ))}
@@ -138,7 +138,7 @@ export function ReportsPage() {
 
         {/* Charts */}
         <Grid container spacing={2}>
-          <Grid item xs={12} lg={8}>
+          <Grid size={{ xs: 12, lg: 8 }}>
             <ReportCard title="Milk Production Trend">
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={productionChart}>
@@ -152,7 +152,7 @@ export function ReportsPage() {
             </ReportCard>
           </Grid>
 
-          <Grid item xs={12} lg={4}>
+          <Grid size={{ xs: 12, lg: 4 }}>
             <ReportCard title="Revenue by Payment Method">
               <ResponsiveContainer width="100%" height={260}>
                 <PieChart>
@@ -168,7 +168,7 @@ export function ReportsPage() {
             </ReportCard>
           </Grid>
 
-          <Grid item xs={12} lg={6}>
+          <Grid size={{ xs: 12, lg: 6 }}>
             <ReportCard title="Orders Over Time">
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={ordersTimeData}>
@@ -184,7 +184,7 @@ export function ReportsPage() {
             </ReportCard>
           </Grid>
 
-          <Grid item xs={12} lg={6}>
+          <Grid size={{ xs: 12, lg: 6 }}>
             <ReportCard title="Orders by Type">
               <ResponsiveContainer width="100%" height={240}>
                 <PieChart>

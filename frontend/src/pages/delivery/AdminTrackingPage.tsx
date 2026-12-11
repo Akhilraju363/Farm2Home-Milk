@@ -54,7 +54,7 @@ export function AdminTrackingPage() {
       {!isLoading && assignments.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <LocalShipping sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700}>No deliveries are currently out for delivery.</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>No deliveries are currently out for delivery.</Typography>
         </Paper>
       ) : (
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2 }}>
@@ -88,11 +88,11 @@ export function AdminTrackingPage() {
                   {location && (
                     <Chip size="small" icon={<AccessTime fontSize="small" />} label={FRESHNESS_META[location.freshness].label} color={FRESHNESS_META[location.freshness].color} />
                   )}
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                     {selected.deliveryPartnerName} • {selected.deliveryPartnerMobile} • Route {selected.routeCode}
                   </Typography>
                   {location && (
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       Last update: {formatDateTime(location.recordedAt)}
                     </Typography>
                   )}

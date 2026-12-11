@@ -173,14 +173,14 @@ export function SubscriptionsPage() {
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(0) }}
           sx={{ minWidth: 240, flex: 1 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start"><Search fontSize="small" /></InputAdornment>,
             endAdornment: search && (
               <InputAdornment position="end">
                 <IconButton size="small" onClick={() => setSearch('')}><Close fontSize="small" /></IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
         <TextField select size="small" label="Milk Type" value={milkTypeFilter}
           onChange={(e) => { setMilkTypeFilter(e.target.value); setPage(0) }} sx={{ minWidth: 150 }}>
@@ -190,12 +190,12 @@ export function SubscriptionsPage() {
         <TextField
           size="small" label="Start From" type="date" value={dateFrom}
           onChange={(e) => { setDateFrom(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <TextField
           size="small" label="Start To" type="date" value={dateTo}
           onChange={(e) => { setDateTo(e.target.value); setPage(0) }}
-          InputLabelProps={{ shrink: true }} sx={{ minWidth: 150 }}
+          slotProps={{ inputLabel: { shrink: true } }} sx={{ minWidth: 150 }}
         />
         <Button
           variant="outlined" startIcon={exporting ? <CircularProgress size={16} /> : <Download />}
@@ -215,7 +215,7 @@ export function SubscriptionsPage() {
       ) : !isLoading && subscriptions.length === 0 ? (
         <Paper variant="outlined" sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
           <SubscriptionsIcon sx={{ fontSize: 44, color: 'text.disabled', mb: 1.5 }} />
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>
             {hasActiveFilters
               ? 'No subscriptions match your search.'
               : status === 'ACTIVE' ? 'No active subscriptions.'
@@ -245,7 +245,7 @@ export function SubscriptionsPage() {
 
       {!isLoading && !isError && totalElements > 0 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3, flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {totalElements.toLocaleString()} subscription{totalElements === 1 ? '' : 's'} • Page {page + 1} of {Math.max(totalPages, 1)}
           </Typography>
           <Pagination count={totalPages} page={page + 1} onChange={(_e, p) => setPage(p - 1)} color="primary" size="small" />

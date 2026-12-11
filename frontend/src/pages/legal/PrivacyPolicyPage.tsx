@@ -8,7 +8,7 @@ import { isGoogleMapsConfigured } from '../../utils/googleMapsConfig'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h6" fontWeight={700} gutterBottom>{title}</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }} gutterBottom>{title}</Typography>
       {children}
     </Box>
   )
@@ -28,7 +28,7 @@ export function PrivacyPolicyPage() {
         full list of open questions.
       </LegalReviewNote>
 
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         This notice explains what personal data {COMPANY_LEGAL_NAME} ("Farm2Home", "we") collects
         through the Farm2Home Milk app and website, why, who we share it with, how long we keep
         it, and the rights you have over it under the Digital Personal Data Protection Act, 2023
@@ -113,9 +113,9 @@ export function PrivacyPolicyPage() {
             </ListItem>
           )}
         </List>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
           See our{' '}
-          <Typography component={RouterLink} to="/cookie-policy" variant="body2" color="primary.main" sx={{ textDecoration: 'none' }}>
+          <Typography component={RouterLink} to="/cookie-policy" variant="body2" sx={{ color: 'primary.main', textDecoration: 'none' }}>
             Cookie Policy
           </Typography>{' '}
           for the full detail on what's stored in your browser and which third-party scripts run.
@@ -133,7 +133,7 @@ export function PrivacyPolicyPage() {
       </Section>
 
       <Section title="4. How long we keep it">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           We keep your account and order data for as long as your account is active, and for a
           further period afterwards as needed for tax, accounting, or dispute-resolution purposes.
           One-time verification codes (OTPs) are deleted automatically within minutes of expiring.
@@ -152,7 +152,7 @@ export function PrivacyPolicyPage() {
       </Section>
 
       <Section title="5. Your rights">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           Under the DPDP Act, you have the right to:
         </Typography>
         <List dense disablePadding>
@@ -170,7 +170,7 @@ export function PrivacyPolicyPage() {
       </Section>
 
       <Section title="6. Grievance Officer">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           If you have a complaint or concern about how we've handled your personal data, you can
           contact our Grievance Officer:
         </Typography>
@@ -178,7 +178,7 @@ export function PrivacyPolicyPage() {
         <Typography variant="body2">Email: {GRIEVANCE_OFFICER.email}</Typography>
         <Typography variant="body2">Phone: {GRIEVANCE_OFFICER.phone}</Typography>
         <Typography variant="body2" sx={{ mb: 1.5 }}>Address: {GRIEVANCE_OFFICER.address}</Typography>
-        <Typography variant="body2" color="text.secondary">{DATA_PROTECTION_BOARD_NOTE}</Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>{DATA_PROTECTION_BOARD_NOTE}</Typography>
         <LegalReviewNote>
           [LEGAL REVIEW] Grievance Officer identity and contact details are placeholders - must be
           filled in with a real appointed person/team before publishing.
@@ -186,7 +186,7 @@ export function PrivacyPolicyPage() {
       </Section>
 
       <Section title="7. Security">
-        <Typography variant="body2" paragraph>
+        <Typography variant="body2" sx={{ mb: 2 }}>
           We use industry-standard practices such as password hashing to protect your account. See
           our Terms & Conditions for more on our security commitments.
         </Typography>

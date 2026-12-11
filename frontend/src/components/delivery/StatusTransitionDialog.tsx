@@ -43,7 +43,7 @@ export function StatusTransitionDialog({ open, targetStatus, loading, serverErro
 
   return (
     <Dialog open={open} onClose={loading ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle fontWeight={700}>Mark as {label}?</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>Mark as {label}?</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {serverError && <Alert severity="error">{serverError}</Alert>}
         {targetStatus === 'OUT_FOR_DELIVERY' && (

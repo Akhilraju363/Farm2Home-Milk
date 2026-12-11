@@ -22,7 +22,7 @@ import type { AssignmentStatus } from '../../types/delivery.types'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: '100%' }}>
-      <Typography variant="subtitle1" fontWeight={700} mb={1}>{title}</Typography>
+      <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>{title}</Typography>
       <Divider sx={{ mb: 2 }} />
       {children}
     </Paper>
@@ -32,8 +32,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Box sx={{ mb: 1.5 }}>
-      <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
-      <Typography variant="body2" fontWeight={500}>{value}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>{label}</Typography>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>{value}</Typography>
     </Box>
   )
 }
@@ -106,7 +106,7 @@ export function DeliveryDetailsPage() {
         <Skeleton width={160} height={40} sx={{ mb: 2 }} />
         <Grid container spacing={2}>
           {Array.from({ length: 4 }).map((_, i) => (
-            <Grid item xs={12} md={6} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
+            <Grid size={{ xs: 12, md: 6 }} key={i}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} /></Grid>
           ))}
         </Grid>
       </Box>
@@ -135,7 +135,7 @@ export function DeliveryDetailsPage() {
           <IconButton onClick={() => navigate('/delivery')}><ArrowBack /></IconButton>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h5" fontWeight={700}>Delivery {assignment.routeCode}</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>Delivery {assignment.routeCode}</Typography>
               <Chip label={ASSIGNMENT_STATUS_LABELS[assignment.status]} size="small" color={statusColor(assignment.status)} />
               <Chip
                 size="small" variant="outlined"
@@ -143,11 +143,11 @@ export function DeliveryDetailsPage() {
                 label={assignment.autoAssigned ? 'Automatically Assigned' : 'Manually Assigned'}
               />
             </Box>
-            <Typography variant="body2" color="text.secondary">{assignment.deliveryPartnerName}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>{assignment.deliveryPartnerName}</Typography>
           </Box>
         </Box>
         {canAct && (
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }} useFlexGap>
             {nextStatuses.filter((s) => s !== 'FAILED').map((s) => (
               <Button key={s} variant="outlined" startIcon={NEXT_STATUS_META[s]?.icon} onClick={() => setNextStatus(s)}>
                 {NEXT_STATUS_META[s]?.label ?? s}
@@ -162,7 +162,7 @@ export function DeliveryDetailsPage() {
       </Box>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Delivery Overview">
             <Field label="Assignment ID" value={assignment.id} />
             <Field label="Order ID" value={canManage ? <RouterLink to={`/orders/${assignment.orderId}`} style={{ color: 'inherit' }}>{assignment.orderId}</RouterLink> : assignment.orderId} />
@@ -173,7 +173,7 @@ export function DeliveryDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Delivery Partner">
             <Field label="Name" value={assignment.deliveryPartnerName} />
             <Field label="Mobile" value={assignment.deliveryPartnerMobile} />
@@ -181,7 +181,7 @@ export function DeliveryDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Order">
             {!canManage ? (
               <Box sx={{ color: 'text.secondary' }}>
@@ -203,7 +203,7 @@ export function DeliveryDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Section title="Customer">
             {!canManage ? (
               <Box sx={{ color: 'text.secondary' }}>
@@ -223,13 +223,13 @@ export function DeliveryDetailsPage() {
           </Section>
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Section title="Timeline">
             <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5 }}>
               <LocalShipping fontSize="small" color="action" sx={{ mt: 0.25 }} />
               <Box>
                 <Typography variant="body2">Assigned</Typography>
-                <Typography variant="caption" color="text.secondary">{formatDateTime(assignment.assignedAt)}</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(assignment.assignedAt)}</Typography>
               </Box>
             </Box>
             {assignment.deliveredAt && (
@@ -237,7 +237,7 @@ export function DeliveryDetailsPage() {
                 <CheckCircle fontSize="small" color="action" sx={{ mt: 0.25 }} />
                 <Box>
                   <Typography variant="body2">Delivered</Typography>
-                  <Typography variant="caption" color="text.secondary">{formatDateTime(assignment.deliveredAt)}</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>{formatDateTime(assignment.deliveredAt)}</Typography>
                 </Box>
               </Box>
             )}
