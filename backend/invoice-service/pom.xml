@@ -14,7 +14,7 @@
     <name>Farm2Home - Invoice Service</name>
 
     <properties>
-        <pdfbox.version>3.0.3</pdfbox.version>
+        <pdfbox.version>3.0.8</pdfbox.version>
     </properties>
 
     <dependencies>
