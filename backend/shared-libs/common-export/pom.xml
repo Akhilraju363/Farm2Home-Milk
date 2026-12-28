@@ -19,7 +19,7 @@
     <properties>
         <poi.version>5.5.1</poi.version>
         <pdfbox.version>3.0.8</pdfbox.version>
-        <commons-csv.version>1.11.0</commons-csv.version>
+        <commons-csv.version>1.14.1</commons-csv.version>
     </properties>
 
     <dependencies>
